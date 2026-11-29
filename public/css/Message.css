@@ -147,3 +147,11 @@
 .bi-card-image{
   font-size: 25px;
 }
+
+
+.AttachmentPreview{
+  height: 20px;
+  width: 20px;
+  position: fixed;
+  bottom:70px;
+}
