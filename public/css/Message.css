@@ -73,7 +73,7 @@
     height: 100vh;
     padding-bottom: 80px; /* input এর জন্য জায়গা ছাড়া */
     overflow: auto;
-    scrollbar-width: 0px;
+    scrollbar-width: none;
 }
 
 /* তোমার Input Section - এখন toast এর মতো নিচে থাকবে */
@@ -143,7 +143,7 @@
   flex-direction: column; 
   gap: 10px;      
   scroll-behavior: smooth;
-  scrollbar-width: 0px;
+  scrollbar-width: none;
 }
 
 .bi-card-image{
