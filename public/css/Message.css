@@ -152,6 +152,6 @@
 .AttachmentPreview{
   height: 20px;
   width: 20px;
-  position: fixed;
-  bottom:80px;
+  position: fixed !important;
+  bottom:120px;
 }
