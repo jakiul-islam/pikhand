@@ -28,6 +28,7 @@ class message extends Model
         'current_price',
         'requested_price',
         'Message',
+        'Attachment',
         'status',
         'approved_price',
         'admin_uuid',
