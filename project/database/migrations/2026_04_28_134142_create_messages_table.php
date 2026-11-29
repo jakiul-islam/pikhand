@@ -22,7 +22,7 @@ return new class extends Migration
             $table->decimal('current_price', 10, 2);->nullable(); // তখন দাম কত ছিল
             $table->decimal('requested_price', 10, 2);->nullable(); // ইউজার কত চায়
             $table->text('Message')->nullable(); // ইউজারের মেসেজ
-            $table->text('Add-file')->nullable();
+            $table->text('Attachment')->nullable();
             $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
             $table->decimal('approved_price', 10, 2)->nullable(); // এডমিন কত দিলো
             $table->uuid('admin_uuid')->nullable(); // কোন এডমিন অ্যাকশন নিলো
