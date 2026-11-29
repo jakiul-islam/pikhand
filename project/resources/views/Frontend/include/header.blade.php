@@ -18,7 +18,7 @@
         <i class="bi bi-list" style="font-size:2rem"></i>
       </button>
       <div class="name-div">
-        <img src="/storage/{{$webInfo->logo}}" alt="Picklet Logo" class='logosvg' >
+        <img src="/storage/{{$webInfo->logo}}" alt="pikhand Logo" class='logosvg' >
       </div>
 
       <!--  end carts offcanvas -->
