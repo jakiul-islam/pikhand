@@ -35,7 +35,7 @@
                     <label for="fileInput" class="custom-file-upload">
                       <i class="bi bi-card-image"></i>
                     </label>
-                    <input type="file" id="fileInput" style="display: none;" />
+                    <input type="file" id="fileInput" onclick="imgPreview('imageInput','previewImage')" style="display: none;" />
                     <div class="massage-input-div">
                         <textarea id="messageInput" class="form-control shadow-none massage-input" type="text" placeholder="Iam looking for..." aria-label="default input example"></textarea>
                     </div>
