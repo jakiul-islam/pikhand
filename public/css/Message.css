@@ -142,6 +142,7 @@
   flex-direction: column; 
   gap: 10px;      
   scroll-behavior: smooth;
+  scrollbar-width: 0px;
 }
 
 .bi-card-image{
