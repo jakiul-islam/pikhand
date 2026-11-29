@@ -29,7 +29,7 @@
                     <br class="d-lg-none d-md-none">
                     <br class="d-lg-none d-md-none">
                     <br class="d-lg-none d-md-none">
-                    <div class="AttachmentPreview"></div>
+                    <div class="AttachmentPreview">jakiul islam</div>
                   <div class='massage-footer'>
                     <div class="send-massage">
                     <label for="fileInput" class="custom-file-upload">
