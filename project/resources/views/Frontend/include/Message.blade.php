@@ -29,13 +29,13 @@
                     <br class="d-lg-none d-md-none">
                     <br class="d-lg-none d-md-none">
                     <br class="d-lg-none d-md-none">
-
+                    <div class="AttachmentPreview"></div>
                   <div class='massage-footer'>
                     <div class="send-massage">
                     <label for="fileInput" class="custom-file-upload">
                       <i class="bi bi-card-image"></i>
                     </label>
-                    <input type="file" id="AttachmentFile" onclick="imgPreview('AttachmentFile','previewImage')" style="display: none;" />
+                    <input type="file" id="AttachmentFile" onclick="imgPreview('AttachmentFile','AttachmentPreview')" style="display: none;" />
                     <div class="massage-input-div">
                         <textarea id="messageInput" class="form-control shadow-none massage-input" type="text" placeholder="Iam looking for..." aria-label="default input example"></textarea>
                     </div>
