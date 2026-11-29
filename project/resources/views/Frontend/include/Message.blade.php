@@ -32,7 +32,7 @@
                     <div class="AttachmentPreview">jakiul islam jakiul islam jakiul islam</div>
                   <div class='massage-footer'>
                     <div class="send-massage">
-                    <label for="fileInput" class="custom-file-upload">
+                    <label for="AttachmentFile" class="custom-file-upload">
                       <i class="bi bi-card-image"></i>
                     </label>
                     <input type="file" id="AttachmentFile" onclick="imgPreview('AttachmentFile','AttachmentPreview')" style="display: none;" />
