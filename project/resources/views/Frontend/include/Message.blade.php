@@ -31,7 +31,8 @@
                     <br class="d-lg-none d-md-none">
                    
                   <div class='massage-footer'>
-                     <div class="AttachmentPreview"><i class="bi bi-card-image"></i></div>
+                     <div class="AttachmentPreview">
+                      </div>
                     <div class="send-massage">
                     <label for="AttachmentFile" class="custom-file-upload">
                       <i class="bi bi-card-image"></i>
