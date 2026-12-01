@@ -137,18 +137,26 @@
           }
         });
       }
-//real time img preview section   
- function imgPreview(inputId,imgTagId){
-    document.getElementById(inputId).addEventListener('change', function(event) {
-      const file = event.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const previewImage = document.getElementById(imgTagId);
-          previewImage.src = e.target.result;
-          previewImage.style.display = 'block';
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-  }
+        //real time img preview section   
+        $(document).on("change", "#myltipulImg", function (event) {
+          const files = event.target.files;
+          const previewContainer = document.getElementById('previewContainer');
+          previewContainer.innerHTML = "";
+          previewContainer.style.display='block';
+          if (files.length > 0) {
+            Array.from(files).forEach(file => {
+              const reader = new FileReader();
+              reader.onload = function(e) {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+      
+                previewContainer.appendChild(img);
+                img.style.height='100px';
+                img.style.width='100px';
+                img.style.margin='5px';
+              };
+              reader.readAsDataURL(file);
+            });
+          }
+        });
+        //img preview section
