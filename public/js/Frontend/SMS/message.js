@@ -140,7 +140,7 @@
         //real time img preview section   
         $(document).on("change", "#AttachmentFile", function (event) {
           const files = event.target.files;
-          const previewContainer = document.getElementById('previewContainer');
+          const previewContainer = document.getElementById('AttachmentPreview');
           previewContainer.innerHTML = "";
           previewContainer.style.display='block';
           if (files.length > 0) {
