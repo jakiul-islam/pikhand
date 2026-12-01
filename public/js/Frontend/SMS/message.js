@@ -151,8 +151,8 @@
                 img.src = e.target.result;
       
                 previewContainer.appendChild(img);
-                img.style.height='100px';
-                img.style.width='100px';
+                img.style.height='30px';
+                img.style.width='30px';
                 img.style.margin='5px';
               };
               reader.readAsDataURL(file);
