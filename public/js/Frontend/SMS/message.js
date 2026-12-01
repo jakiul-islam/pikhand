@@ -138,7 +138,7 @@
         });
       }
         //real time img preview section   
-        $(document).on("change", "#myltipulImg", function (event) {
+        $(document).on("change", "#AttachmentFile", function (event) {
           const files = event.target.files;
           const previewContainer = document.getElementById('previewContainer');
           previewContainer.innerHTML = "";
