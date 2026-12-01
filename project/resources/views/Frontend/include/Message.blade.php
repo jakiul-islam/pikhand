@@ -32,7 +32,7 @@
                    
                   <div class='massage-footer'>
                      <div class="AttachmentPreview">
-                      </div>
+                    </div>
                     <div class="send-massage">
                     <label for="AttachmentFile" class="custom-file-upload">
                       <i class="bi bi-card-image"></i>
