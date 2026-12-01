@@ -141,7 +141,7 @@
         $(document).on("change", "#AttachmentFile", function (event) {
           const files = event.target.files;
           const previewContainer = document.getElementById('AttachmentPreview');
-          previewContainer.innerHTML = "";
+          
           previewContainer.style.display='block';
           if (files.length > 0) {
             Array.from(files).forEach(file => {
