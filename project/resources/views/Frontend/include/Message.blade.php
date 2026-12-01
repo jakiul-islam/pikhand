@@ -29,8 +29,9 @@
                     <br class="d-lg-none d-md-none">
                     <br class="d-lg-none d-md-none">
                     <br class="d-lg-none d-md-none">
-                    <div class="AttachmentPreview">jakiul islam jakiul islam jakiul islam</div>
+                   
                   <div class='massage-footer'>
+                     <div class="AttachmentPreview"></div>
                     <div class="send-massage">
                     <label for="AttachmentFile" class="custom-file-upload">
                       <i class="bi bi-card-image"></i>
