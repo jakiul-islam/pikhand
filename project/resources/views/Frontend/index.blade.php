@@ -61,7 +61,7 @@
     
     <div id="indexbody" class="row prodect">
       @include("Frontend.include.Swiper.carosul_1.index")
-      <h1 class="text-center" ><a style="text-decoration: none;" href="ALL-PRODUCTS">ALL PRODUCTS</a></h1>
+      <h1 class="text-center" ><a style="text-decoration: none;" class='ALL-PRODUCTS' href="ALL-PRODUCTS">ALL PRODUCTS</a></h1>
       <div class="row prodect" id=''>
         @foreach ($posts as $product)
           @php
