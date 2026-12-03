@@ -67,10 +67,10 @@ class messageController  extends Controller
 
           
           // Insert into database
-          table_product_imgs::create([
-            'product_id' => $request->imgAddId,
-            'images' => $Imgpath,
-          ]);
+          // table_product_imgs::create([
+          //   'product_id' => $request->imgAddId,
+          //   'images' => $Imgpath,
+          // ]);
         }
         return response()->json([
             'status' => true,
