@@ -39,41 +39,51 @@ class messageController  extends Controller
         ],401);
       }else{
 
-        if(!empty($request->myltipulImg)){
-        $validateEditProduct =Validator::make(
-            $request->all(),
-            [
-            'editProductImg' => 'required|image|mimes:jpeg,png,jpg,gif|max:10250',
-            ]
-        );
-        if($validateEditProduct->fails()){
-          return response()->json([
-            'status' => false,
-            'massege'=> 'error is ',
-            'errors' => $validateEditProduct->errors()->all(),
-            ],401);
-        }else{
-          
-          $editfile = $request->file('editProductImg');
-  
-          $editImgPath = $imageService->upload(
-                  $editfile,
-                  'productDifolt',
-                  1200,
-                  80
-              );
-          
-          $product_img = product::where('id',$request->editProductId)->first();
-          
-          $product_img->update([
-            'image' => $editImgPath,
-          ]);
-          
-          Storage::disk('public')->delete($product_img->image); 
-        
-        }
-      }
 
+
+        
+       if ($request->hasFile('myltipulImg')) {
+        foreach ($request->file('myltipulImg') as $file) {
+          // Validate each file
+          $validateFile = Validator::make(
+            ['file' => $file],
+            [
+              'file' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:20480', // 20MB
+            ]
+          );
+          if ($validateFile->fails()) {
+            return response()->json([
+              'status' => false,
+              'message' => 'Validation Error on File',
+              'errors' => $validateFile->errors()->all(),
+            ], 401);
+          }
+          // Store file
+
+            $Imgpath = $imageService->upload(
+                $file,
+                'product-img',
+                1200,
+                80
+              );
+
+          
+          // Insert into database
+          table_product_imgs::create([
+            'product_id' => $request->imgAddId,
+            'images' => $Imgpath,
+          ]);
+        }
+        return response()->json([
+            'status' => true,
+            'message' => 'Images uploaded successfully!',
+        ], 200);
+      } else {
+        return response()->json([
+          'status' => false,
+          'message' => 'No file uploaded.',
+        ], 400);
+      }
 
         
 
