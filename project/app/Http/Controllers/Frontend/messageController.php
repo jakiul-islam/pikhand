@@ -76,12 +76,7 @@ class messageController  extends Controller
             'status' => true,
             'message' => 'Images uploaded successfully!',
         ], 200);
-      } else {
-        return response()->json([
-          'status' => false,
-          'message' => 'No file uploaded.',
-        ], 400);
-      }
+      } 
 
         
 
