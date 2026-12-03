@@ -22,10 +22,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('Message_uuid')->references('uuid')->on('message')->onDelete('cascade');
-            $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
-            $table->foreign('admin_uuid')->references('uuid')->on('admins')->onDelete('set null');
-
-
+       
         });
     }
 
