@@ -19,35 +19,29 @@
           $("#messageSubmitButton").on("click", function(){
             
             let messageSubmitButton = document.getElementById('messageSubmitButton');
-              let messageInput = document.getElementById('messageInput');
+            let messageInput = document.getElementById('messageInput');
             let myltipulImg = document.getElementById('AttachmentFile');
             
-
             let messageInputValue = document.getElementById('messageInput').value;
 
+            let formData = new FormData();
 
-
-          
-                let formData = new FormData();
-
-               if(myltipulImg.value !== null){
-                for (let i = 0; i < myltipulImg.files.length; i++) {
-          
-                  let productAllImg =  myltipulImg.files[i];
-                  const compressedBlobAll = await compressWithCanvas(productAllImg);
-          
-                  formData.append('myltipulImg[]',compressedBlobAll , productAllImg.name);
-          
-          
-                  
-                }
-               }
+             if(myltipulImg.value !== null){
+               for (let i = 0; i < myltipulImg.files.length; i++) {
+        
+                let productAllImg =  myltipulImg.files[i];
+                const compressedBlobAll = await compressWithCanvas(productAllImg);
+        
+                formData.append('myltipulImg[]',compressedBlobAll , productAllImg.name);
+        
+              }
+             }
   
              
-                  formData.append('messageInput',messageInputValue);
-                  formData.append('sender',"user");   
+              formData.append('messageInput',messageInputValue);
+              formData.append('sender',"user");   
           
-                  detailsDataAjax('/user/message/create',formData,'POST','messageFetch','Nan','Nan','Nan','Nan');
+              detailsDataAjax('/user/message/create',formData,'POST','messageFetch','Nan','Nan','Nan','Nan');
                 
               previewContainer.style.display="none";
 
