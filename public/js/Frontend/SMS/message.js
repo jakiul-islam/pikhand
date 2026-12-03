@@ -17,8 +17,8 @@
             
             let messageSubmitButton = document.getElementById('messageSubmitButton');
               let messageInput = document.getElementById('messageInput');
-            
             let myltipulImg = document.getElementById('myltipulImg');
+            
 
 
 
