@@ -17,7 +17,7 @@ return new class extends Migration
             $table->uuid('uuid')->unique();
             $table->text('Message_uuid')->nullable();
             $table->text('Attachment')->nullable();
-            $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
+            $table->enum('status', ['pending', 'show'])->default('pending');
             $table->timestamp('responded_at')->nullable();
             $table->timestamps();
 
