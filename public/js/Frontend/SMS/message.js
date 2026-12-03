@@ -20,34 +20,34 @@
             let myltipulImg = document.getElementById('myltipulImg');
             
 
+            let messageInputValue = document.getElementById('messageInput').value;
 
 
 
-
-      let formData = new FormData();
-      formData.append('imgAddId',$('#photoProductId').val());
-      for (let i = 0; i < myltipulImg.files.length; i++) {
-
-        let productAllImg =  myltipulImg.files[i];
-        const compressedBlobAll = await compressWithCanvas(productAllImg);
-
-        formData.append('myltipulImg[]',compressedBlobAll , productAllImg.name);
-
-
-        
-      }
-      sendDataAjax('/admin/product/add/img',formData,'post','productImgIndex','Nan','addphotobutton','Add photo','productAddPhoto');
-      previewContainer.style.display="none";
-
-             
+          
+                let formData = new FormData();
+                formData.append('imgAddId',$('#photoProductId').val());
+                for (let i = 0; i < myltipulImg.files.length; i++) {
+          
+                  let productAllImg =  myltipulImg.files[i];
+                  const compressedBlobAll = await compressWithCanvas(productAllImg);
+          
+                  formData.append('myltipulImg[]',compressedBlobAll , productAllImg.name);
+          
+          
+                  
+                }
+               
   
-               let messageInputValue = document.getElementById('messageInput').value;
-               let formData = new FormData();
+             
                   formData.append('messageInput',messageInputValue);
                   formData.append('sender',"user");   
           
                   detailsDataAjax('/user/message/create',formData,'POST','messageFetch','Nan','Nan','Nan','Nan');
-  
+                
+              previewContainer.style.display="none";
+
+             
            // detailsDataAjax
               let text = $("#messageInput").val().trim();
               if(text === "") return;
