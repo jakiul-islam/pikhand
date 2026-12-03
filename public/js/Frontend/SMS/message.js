@@ -16,7 +16,7 @@
 
           //insert Message 
 
-          $("#messageSubmitButton").on("click", function(){
+          $("#messageSubmitButton").on("click",async function(){
             
             let messageSubmitButton = document.getElementById('messageSubmitButton');
             let messageInput = document.getElementById('messageInput');
