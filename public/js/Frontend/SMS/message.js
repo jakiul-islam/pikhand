@@ -53,6 +53,8 @@
               messageSubmitButton.style.background = '#DAD1D1';
               messageSubmitButton.style.color = '#FFFFFF';
           });
+
+            //message index
           window.indexMessage = function(){
             let chatBox = document.getElementById('chatBox');
             chatBox.innerHTML = "";
