@@ -28,7 +28,7 @@ class message extends Model
  
 
     /**
-     * Customer
+     * Message
      */
     public function message()
     {
