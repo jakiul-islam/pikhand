@@ -39,7 +39,7 @@ class messageController  extends Controller
         ],401);
       }else{
 
-        if(!empty($request->editProductImg)){
+        if(!empty($request->myltipulImg)){
         $validateEditProduct =Validator::make(
             $request->all(),
             [
