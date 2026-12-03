@@ -10,12 +10,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Admin\message; 
 
 
-class message extends Model
+class Attachment extends Model
 {
 
     use HasFactory, SoftDeletes;
     
-    protected $table = 'message';
+    protected $table = 'Attachment';
   
     protected $fillable = [
         'uuid',
