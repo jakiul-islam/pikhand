@@ -39,9 +39,40 @@ class messageController  extends Controller
         ],401);
       }else{
 
-        if(){
+        if(!empty($request->editProductImg)){
+        $validateEditProduct =Validator::make(
+            $request->all(),
+            [
+            'editProductImg' => 'required|image|mimes:jpeg,png,jpg,gif|max:10250',
+            ]
+        );
+        if($validateEditProduct->fails()){
+          return response()->json([
+            'status' => false,
+            'massege'=> 'error is ',
+            'errors' => $validateEditProduct->errors()->all(),
+            ],401);
+        }else{
           
+          $editfile = $request->file('editProductImg');
+  
+          $editImgPath = $imageService->upload(
+                  $editfile,
+                  'productDifolt',
+                  1200,
+                  80
+              );
+          
+          $product_img = product::where('id',$request->editProductId)->first();
+          
+          $product_img->update([
+            'image' => $editImgPath,
+          ]);
+          
+          Storage::disk('public')->delete($product_img->image); 
+        
         }
+      }
 
 
         
