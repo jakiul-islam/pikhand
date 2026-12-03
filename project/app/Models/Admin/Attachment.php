@@ -7,9 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 
-use App\Models\User; 
-use App\Models\Product; 
-use App\Models\Order;
+use App\Models\Admin\message; 
 
 
 class message extends Model
@@ -32,40 +30,9 @@ class message extends Model
     /**
      * Customer
      */
-    public function user()
+    public function message()
     {
-        return $this->belongsTo(User::class, 'user_id');
-    }
-
-    /**
-     * Admin
-     */
-    public function admin()
-    {
-        return $this->belongsTo(admin::class, 'admin_id');
-    }
-
-    
-    
-    /**
-     * Product
-     */
-    public function productForId()
-    {
-        return $this->belongsTo(Product::class, 'product_id');
-    }
-
-    public function product()
-      {
-          return $this->belongsTo(Product::class);
-      }
-
-    /**
-     * Order
-     */
-    public function order()
-    {
-        return $this->belongsTo(Order::class);
+        return $this->belongsTo(message::class, 'Message_uuid');
     }
 
 }
