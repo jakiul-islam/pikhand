@@ -12,12 +12,15 @@
                   messageSubmitButton.style.color = '#FFFFFF';
               }
           });
-  
+           
+
+
+
           $("#messageSubmitButton").on("click", function(){
             
             let messageSubmitButton = document.getElementById('messageSubmitButton');
               let messageInput = document.getElementById('messageInput');
-            let myltipulImg = document.getElementById('myltipulImg');
+            let myltipulImg = document.getElementById('AttachmentFile');
             
 
             let messageInputValue = document.getElementById('messageInput').value;
@@ -26,7 +29,8 @@
 
           
                 let formData = new FormData();
-                formData.append('imgAddId',$('#photoProductId').val());
+
+               if(myltipulImg.value !== null){
                 for (let i = 0; i < myltipulImg.files.length; i++) {
           
                   let productAllImg =  myltipulImg.files[i];
@@ -37,7 +41,7 @@
           
                   
                 }
-               
+               }
   
              
                   formData.append('messageInput',messageInputValue);
