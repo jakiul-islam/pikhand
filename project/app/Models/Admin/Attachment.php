@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Models\Admin;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+
+use App\Models\User; 
+use App\Models\Product; 
+use App\Models\Order;
+
+
+class message extends Model
+{
+
+    use HasFactory, SoftDeletes;
+    
+    protected $table = 'message';
+  
+    protected $fillable = [
+        'uuid',
+        'Message_uuid',
+        'Attachment',
+        'status',
+        'responded_at',
+    ];
+
+ 
+
+    /**
+     * Customer
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /**
+     * Admin
+     */
+    public function admin()
+    {
+        return $this->belongsTo(admin::class, 'admin_id');
+    }
+
+    
+    
+    /**
+     * Product
+     */
+    public function productForId()
+    {
+        return $this->belongsTo(Product::class, 'product_id');
+    }
+
+    public function product()
+      {
+          return $this->belongsTo(Product::class);
+      }
+
+    /**
+     * Order
+     */
+    public function order()
+    {
+        return $this->belongsTo(Order::class);
+    }
+
+}
