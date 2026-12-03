@@ -38,6 +38,12 @@ class messageController  extends Controller
           'errors' =>$validate_message->errors()->all(),
         ],401);
       }else{
+
+
+
+
+        
+
          if(! session()->has('user_id') ){
            if(request()->hasCookie('user_guest_uuid')){
              $data = json_decode(
