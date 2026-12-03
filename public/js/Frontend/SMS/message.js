@@ -17,6 +17,28 @@
             
             let messageSubmitButton = document.getElementById('messageSubmitButton');
               let messageInput = document.getElementById('messageInput');
+            
+            let myltipulImg = document.getElementById('myltipulImg');
+
+
+
+
+
+      let formData = new FormData();
+      formData.append('imgAddId',$('#photoProductId').val());
+      for (let i = 0; i < myltipulImg.files.length; i++) {
+
+        let productAllImg =  myltipulImg.files[i];
+        const compressedBlobAll = await compressWithCanvas(productAllImg);
+
+        formData.append('myltipulImg[]',compressedBlobAll , productAllImg.name);
+
+
+        
+      }
+      sendDataAjax('/admin/product/add/img',formData,'post','productImgIndex','Nan','addphotobutton','Add photo','productAddPhoto');
+      previewContainer.style.display="none";
+
              
   
                let messageInputValue = document.getElementById('messageInput').value;
