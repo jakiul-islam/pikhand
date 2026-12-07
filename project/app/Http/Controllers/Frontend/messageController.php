@@ -117,7 +117,7 @@ class messageController  extends Controller
     
                 $Imgpath = $imageService->upload(
                     $file,
-                    'product-img',
+                    'Attachment',
                     1200,
                     80
                   );
@@ -125,8 +125,8 @@ class messageController  extends Controller
               
               // Insert into database
               table_product_imgs::create([
-                'product_id' => $new_uuid,
-                'images' => $Imgpath,
+                'Attachment' => $new_uuid,
+                'Attachment' => $Imgpath,
               ]);
             }
           
