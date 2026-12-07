@@ -39,47 +39,6 @@ class messageController  extends Controller
         ],401);
       }else{
 
-
-       if ($request->hasFile('myltipulImg')) {
-        foreach ($request->file('myltipulImg') as $file) {
-          // Validate each file
-          $validateFile = Validator::make(
-            ['file' => $file],
-            [
-              'file' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:20480', // 20MB
-            ]
-          );
-          if ($validateFile->fails()) {
-            return response()->json([
-              'status' => false,
-              'message' => 'Validation Error on File',
-              'errors' => $validateFile->errors()->all(),
-            ], 401);
-          }
-          // Store file
-
-            $Imgpath = $imageService->upload(
-                $file,
-                'product-img',
-                1200,
-                80
-              );
-
-          
-          // Insert into database
-          // table_product_imgs::create([
-          //   'product_id' => $request->imgAddId,
-          //   'images' => $Imgpath,
-          // ]);
-        }
-        return response()->json([
-            'status' => true,
-            'message' => 'Images uploaded successfully!',
-        ], 200);
-      } 
-
-        
-
          if(! session()->has('user_id') ){
            if(request()->hasCookie('user_guest_uuid')){
              $data = json_decode(
@@ -120,12 +79,9 @@ class messageController  extends Controller
 
       }
         
-        $uuid = Str::uuid()->toString();
-        
-     
-
-
-        $User_message = message::create([
+            $uuid = Str::uuid()->toString();
+ 
+            $User_message = message::create([
             'uuid'    => $uuid,
             'Message' => $request->messageInput,
         
@@ -138,8 +94,40 @@ class messageController  extends Controller
             ),
         ]);
 
-
-        
+           if ($request->hasFile('myltipulImg')) {
+            foreach ($request->file('myltipulImg') as $file) {
+              // Validate each file
+              $validateFile = Validator::make(
+                ['file' => $file],
+                [
+                  'file' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:20480', // 20MB
+                ]
+              );
+              if ($validateFile->fails()) {
+                return response()->json([
+                  'status' => false,
+                  'message' => 'Validation Error on File',
+                  'errors' => $validateFile->errors()->all(),
+                ], 401);
+              }
+              // Store file
+    
+                $Imgpath = $imageService->upload(
+                    $file,
+                    'product-img',
+                    1200,
+                    80
+                  );
+    
+              
+              // Insert into database
+              // table_product_imgs::create([
+              //   'product_id' => $request->imgAddId,
+              //   'images' => $Imgpath,
+              // ]);
+            }
+          
+          } 
 
         
         return response()->json([
