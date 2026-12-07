@@ -94,6 +94,9 @@ class messageController  extends Controller
             ),
         ]);
 
+            $new_uuid = $User_message->uuid;
+
+        
            if ($request->hasFile('myltipulImg')) {
             foreach ($request->file('myltipulImg') as $file) {
               // Validate each file
