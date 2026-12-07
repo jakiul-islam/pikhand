@@ -155,11 +155,11 @@
  
   height: 20px;
   color:black;
-
+  
   
 }
 #AttachmentPreview {
-    display: flex;
+    display: flex !important;
     flex-wrap: wrap;
     gap: 8px;
 }
