@@ -17,6 +17,7 @@ use App\Services\ImageService;
 use App\Models\admin\adminModels;
 use App\Models\Admin\message;
 use App\Models\admin\product;
+use App\Models\admin\Attachment;
 use App\Models\User;
 use App\Models\order;
 
@@ -124,7 +125,7 @@ class messageController  extends Controller
     
               
               // Insert into database
-              table_product_imgs::create([
+              Attachment::create([
                 'Attachment' => $new_uuid,
                 'Attachment' => $Imgpath,
               ]);
