@@ -61,25 +61,26 @@
 
 
         <!-- MESSAGE INPUT -->
-        <div class="message-input">
+        <div class="message-footer">
           <div class="AttachmentPreview" id='AttachmentPreview'></div>
           <input type="hidden" id="hiddenInput" >
-          <label for="AttachmentFile" class="custom-file-upload">
-            <i class="bi bi-card-image"></i>
-           </label>
-           <input type="file" multiple id="AttachmentFile" accept="image/*"  style="display: none;" />
-          <input
-              type="text"
-              id="messageInput"
-              placeholder="Type a message..."
-          >
-
-          <button
-              class="send-btn"
-              onclick="sendMessage()">
-              ➤
-          </button>
-
+          <div class='message-input'>
+              <label for="AttachmentFile" class="custom-file-upload">
+                <i class="bi bi-card-image"></i>
+               </label>
+               <input type="file" multiple id="AttachmentFile" accept="image/*"  style="display: none;" />
+              <input
+                  type="text"
+                  id="messageInput"
+                  placeholder="Type a message..."
+              >
+    
+              <button
+                  class="send-btn"
+                  onclick="sendMessage()">
+                  ➤
+              </button>
+           </div>
         </div>
       </div>
     </div>
