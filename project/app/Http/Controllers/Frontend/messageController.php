@@ -123,10 +123,12 @@ class messageController  extends Controller
                     1200,
                     80
                   );
-    
+
+               $Attachment_uuid = Str::uuid()->toString();
               
               // Insert into database
               Attachment::create([
+                'uuid'       => $Attachment_uuid,
                 'Attachment' => $new_uuid,
                 'Attachment' => $Imgpath,
               ]);
