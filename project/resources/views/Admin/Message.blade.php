@@ -62,7 +62,6 @@
 
         <!-- MESSAGE INPUT -->
         <div class="message-input">
-          
           <div class="AttachmentPreview" id='AttachmentPreview'></div>
           <br>
           <input type="hidden" id="hiddenInput" >
