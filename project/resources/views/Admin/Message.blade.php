@@ -62,6 +62,7 @@
 
         <!-- MESSAGE INPUT -->
         <div class="message-input">
+          <input type="file" multiple id="AttachmentFile" accept="image/*" style="display: none;" />
           <input type="hidden" id="hiddenInput" >
           <label for="fileInput" class="custom-file-upload">
             <i class="bi bi-card-image"></i>
