@@ -43,8 +43,8 @@
           
               detailsDataAjax('/user/message/create',formData,'POST','messageFetch','Nan','Nan','Nan','Nan');
              
-            let AttachmentPreview = document.getElementById('AttachmentPreview');
-              AttachmentPreview.style.display="none";
+              let AttachmentPreview = document.getElementById('AttachmentPreview');
+              AttachmentPreview.style.setProperty('display', 'none', 'important');
 
              
            // detailsDataAjax
