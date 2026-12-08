@@ -160,28 +160,7 @@
               }
             });
           }
-            //real time img preview section   
-            // $(document).on("change", "#AttachmentFile", function (event) {
-            //   const files = event.target.files;
-            //   const previewContainer = document.getElementById('AttachmentPreview');
-            //   previewContainer.innerHTML = "";
-            //   previewContainer.style.display='block';
-            //   if (files.length > 0) {
-            //     Array.from(files).forEach(file => {
-            //       const reader = new FileReader();
-            //       reader.onload = function(e) {
-            //         const img = document.createElement('img');
-            //         img.src = e.target.result;
-          
-            //         previewContainer.appendChild(img);
-            //         img.style.height='40px';
-            //         img.style.width='40px';
-            //         img.style.margin='5px';
-            //       };
-            //       reader.readAsDataURL(file);
-            //     });
-            //   }
-            // });
+          //real time img preview section 
             $(document).on("change", "#AttachmentFile", function (event) {
                 const input = event.target;
                 const files = Array.from(input.files);
