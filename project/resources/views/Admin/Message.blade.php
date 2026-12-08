@@ -66,7 +66,7 @@
           <label for="fileInput" class="custom-file-upload">
             <i class="bi bi-card-image"></i>
            </label>
-           <input type="file" id="fileInput" style="display: none;" />
+           <input type="file" id="fileInput" accept="image/*"  style="display: none;" />
           <input
               type="text"
               id="messageInput"
