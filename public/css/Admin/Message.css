@@ -202,7 +202,6 @@ body{
   background-color:#fff;
   position: fixed;
   bottom: 0px;
-  position: relative;
 }
 
 .message-input input {
