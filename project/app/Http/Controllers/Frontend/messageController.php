@@ -16,7 +16,7 @@ use App\Services\ImageService;
 
 use App\Models\admin\adminModels;
 use App\Models\Admin\message;
-use App\Models\admin\product;
+use App\Models\Admin\product;
 use App\Models\admin\Attachment;
 use App\Models\User;
 use App\Models\order;
