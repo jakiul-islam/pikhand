@@ -62,7 +62,9 @@
 
         <!-- MESSAGE INPUT -->
         <div class="message-input">
+          
           <div class="AttachmentPreview" id='AttachmentPreview'></div>
+          <br>
           <input type="hidden" id="hiddenInput" >
           <label for="AttachmentFile" class="custom-file-upload">
             <i class="bi bi-card-image"></i>
