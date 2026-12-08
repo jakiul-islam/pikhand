@@ -236,8 +236,6 @@ body{
    real time img preview
 ========================= */
 .AttachmentPreview{
-  position: absolute;
-  top: -30px;
   height: 20px;
   color:black;
   
