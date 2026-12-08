@@ -202,6 +202,7 @@ body{
   background-color:#fff;
   position: fixed;
   bottom: 0px;
+  position: relative;
 }
 
 .message-input input {
@@ -236,7 +237,8 @@ body{
    real time img preview
 ========================= */
 .AttachmentPreview{
- 
+  position: absolute;
+  top: -30px;
   height: 20px;
   color:black;
   
