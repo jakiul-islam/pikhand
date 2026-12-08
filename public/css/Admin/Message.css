@@ -238,7 +238,7 @@ body{
 .AttachmentPreview{
   height: 20px;
   color:black;
-  
+  padding-top:-20px ;
   
 }
 #AttachmentPreview {
