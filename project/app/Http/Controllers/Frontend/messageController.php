@@ -129,7 +129,7 @@ class messageController  extends Controller
               // Insert into database
               Attachment::create([
                 'uuid'       => $Attachment_uuid,
-                'Attachment' => $new_uuid,
+                'Message_uuid' => $new_uuid,
                 'Attachment' => $Imgpath,
               ]);
             }
