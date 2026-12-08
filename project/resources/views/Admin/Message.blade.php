@@ -64,7 +64,7 @@
         <div class="message-input">
           <div class="AttachmentPreview" id='AttachmentPreview'> </div>
           <input type="hidden" id="hiddenInput" >
-          <label for="fileInput" class="custom-file-upload">
+          <label for="AttachmentFile" class="custom-file-upload">
             <i class="bi bi-card-image"></i>
            </label>
            <input type="file" multiple id="AttachmentFile" accept="image/*"  style="display: none;" />
