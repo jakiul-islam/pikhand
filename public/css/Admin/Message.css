@@ -191,7 +191,7 @@ body{
 
 .message-footer {
   min-height: 65px;
-  padding: 00px 15px;
+  padding:15px;
   align-items: center;
   bottom:0px; 
   z-index: 1500;
