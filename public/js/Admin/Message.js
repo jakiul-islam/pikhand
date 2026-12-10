@@ -200,13 +200,13 @@ $(document).on("change", "#AttachmentFile", function (event) {
 
                   // c. যদি আর কোনো ফাইল না থাকে, প্রিভিউ বক্স লুকাও
                   if (input.files.length === 0) {
-                      previewContainer.style.display = 'none';
+                      AttachmentPreview.style.display = 'none';
                   }
               };
 
               wrapper.appendChild(img);
               wrapper.appendChild(btn);
-              previewContainer.appendChild(wrapper);
+              AttachmentPreview.appendChild(wrapper);
           };
           reader.readAsDataURL(file);
       });
