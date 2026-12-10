@@ -240,7 +240,7 @@ body{
   color:black;
   margin-top:-20px ;
   margin-bottom:30px;
-  
+  display: none;
 }
 #AttachmentPreview {
     display: flex !important;
