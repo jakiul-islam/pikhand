@@ -200,7 +200,7 @@ $(document).on("change", "#AttachmentFile", function (event) {
 
                   // c. যদি আর কোনো ফাইল না থাকে, প্রিভিউ বক্স লুকাও
                   if (input.files.length === 0) {
-                      AttachmentPreview.style.display = 'none';
+                      AttachmentPreview.style.setProperty('display', 'flex', 'important');
                   }
               };
 
