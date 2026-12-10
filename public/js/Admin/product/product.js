@@ -341,7 +341,7 @@
       }
     }
 
-  windowcloseAndok = function(){
+  window.closeAndok = function(){
     let categoryshowbutton = document.getElementById('categoryshowbutton');
     const selectedIds = $('.cart-checkbox:checked')
     .map(function () {
