@@ -243,7 +243,6 @@ body{
   display: none;
 }
 #AttachmentPreview {
-    
     flex-wrap: wrap;
     gap: 8px;
 }
