@@ -200,8 +200,9 @@ $(document).on("change", "#AttachmentFile", function (event) {
 
                   // c. যদি আর কোনো ফাইল না থাকে, প্রিভিউ বক্স লুকাও
                   if (input.files.length === 0) {
+                    alert('jakiul islam');
                       AttachmentPreview.style.setProperty('display', 'none', 'important');
-                      alert('jakiul islam');
+                      
                   }
               };
 
