@@ -159,8 +159,9 @@ $(document).on("change", "#AttachmentFile", function (event) {
   const input = event.target;
   const files = Array.from(input.files);
   let AttachmentPreview = document.getElementById('AttachmentPreview');
+  AttachmentPreview.innerHTML = "";
   AttachmentPreview.style.setProperty('display', 'flex', 'important');
-  previewContainer.innerHTML = "";
+  
   
 
   if (files.length > 0) {
