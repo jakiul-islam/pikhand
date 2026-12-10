@@ -158,9 +158,10 @@ function sendMessage() {
 $(document).on("change", "#AttachmentFile", function (event) {
   const input = event.target;
   const files = Array.from(input.files);
-  const previewContainer = document.getElementById('AttachmentPreview');
+  let AttachmentPreview = document.getElementById('AttachmentPreview');
+  AttachmentPreview.style.setProperty('display', 'flex', 'important');
   previewContainer.innerHTML = "";
-  previewContainer.style.display = 'block';
+  
 
   if (files.length > 0) {
       files.forEach((file, index) => {
