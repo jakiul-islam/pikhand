@@ -192,7 +192,7 @@ $(document).on("change", "#AttachmentFile", function (event) {
                   const dt = new DataTransfer();
                   const remainingFiles = Array.from(input.files);
                   remainingFiles.forEach((f, i) => {
-                      if (i !== file) {
+                      if (i !== index) {
                           dt.items.add(f);
                       }
                   });
