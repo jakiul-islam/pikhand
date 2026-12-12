@@ -155,75 +155,60 @@ function sendMessage() {
 }
 
 
-$(document).on("change", "#AttachmentFile", function (event) {
-  const input = event.target;
-  const files = Array.from(input.files);
-  let AttachmentPreview = document.getElementById('AttachmentPreview');
-  AttachmentPreview.innerHTML = "";
-  AttachmentPreview.style.setProperty('display', 'flex', 'important');
-  
-  
-
-  if (files.length > 0) {
-      files.forEach((file, index) => {
-          const reader = new FileReader();
-          reader.onload = function(e) {
-              // 1. একটা wrapper div বানালাম
-              const wrapper = document.createElement('div');
-              wrapper.className = 'preview-item';
-
-              // 2. img বানালাম
-              const img = document.createElement('img');
-              img.src = e.target.result;
-
-              // 3. ক্রস বাটন বানালাম
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'remove-btn';
-              btn.innerHTML = '✕';
-              btn.setAttribute('data-index', index);
-
-              // 4. বাটনে ক্লিক করলে কি হবে
-              btn.onclick = function() {
-                  // a. প্রিভিউ থেকে ডিলিট
-                  wrapper.remove();
-
-                  // b. input থেকে ফাইলটা ডিলিট - DataTransfer দিয়ে
-                  const dt = new DataTransfer();
-                  const remainingFiles = Array.from(input.files);
-                  remainingFiles.forEach((f, i) => {
-                      if (i !== index) {
-                          dt.items.add(f);
-                      }
-                  });
-                  input.files = dt.files;
-                   
-
-
-                if (AttachmentPreview.querySelectorAll('.preview-item').length === 0) {
-                  AttachmentPreview.style.setProperty('display', 'none', 'important');
-                }
-
-
-
-
-                      
-                  // c. যদি আর কোনো ফাইল না থাকে, প্রিভিউ বক্স লুকাও
-                  // if (input.files.length < 1) {
-
-                  //     AttachmentPreview.style.setProperty('display', 'none', 'important');
-                      
-                  // }
-              };
-
-              wrapper.appendChild(img);
-              wrapper.appendChild(btn);
-              AttachmentPreview.appendChild(wrapper);
-          };
-          reader.readAsDataURL(file);
-      });
-  }
-});
+          $(document).on("change", "#AttachmentFile", function (event) {
+            const input = event.target;
+            const files = Array.from(input.files);
+            let AttachmentPreview = document.getElementById('AttachmentPreview');
+            AttachmentPreview.innerHTML = "";
+            AttachmentPreview.style.setProperty('display', 'flex', 'important');
+           
+            if (files.length > 0) {
+              files.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                  // 1. একটা wrapper div বানালাম
+                  const wrapper = document.createElement('div');
+                  wrapper.className = 'preview-item';
+          
+                  // 2. img বানালাম
+                  const img = document.createElement('img');
+                  img.src = e.target.result;
+          
+                  // 3. ক্রস বাটন বানালাম
+                  const btn = document.createElement('button');
+                  btn.type = 'button';
+                  btn.className = 'remove-btn';
+                  btn.innerHTML = '✕';
+                  btn.setAttribute('data-index', index);
+          
+                  // 4. বাটনে ক্লিক করলে কি হবে
+                  btn.onclick = function() {
+                    // a. প্রিভিউ থেকে ডিলিট
+                    wrapper.remove();
+          
+                    // b. input থেকে ফাইলটা ডিলিট - DataTransfer দিয়ে
+                    const dt = new DataTransfer();
+                    const remainingFiles = Array.from(input.files);
+                    remainingFiles.forEach((f, i) => {
+                        if (i !== index) {
+                            dt.items.add(f);
+                        }
+                    });
+                    input.files = dt.files;
+         
+                    if (AttachmentPreview.querySelectorAll('.preview-item').length === 0) {
+                      AttachmentPreview.style.setProperty('display', 'none', 'important');
+                    }
+                  };
+      
+                  wrapper.appendChild(img);
+                  wrapper.appendChild(btn);
+                  AttachmentPreview.appendChild(wrapper);
+                };
+                reader.readAsDataURL(file);
+              });
+            }
+          });
 
 
 
