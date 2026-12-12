@@ -197,7 +197,7 @@ class MessageController  extends Controller
                 ]);
            } 
 
-           
+          $new_uuid = $User_message->uuid; 
           if ($request->hasFile('Attachmentimg')) {
             foreach ($request->file('Attachmentimg') as $file) {
               // Validate each file
