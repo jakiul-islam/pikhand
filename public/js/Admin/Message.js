@@ -1,19 +1,24 @@
-        //all user index 
-          window.indexAllUser = function (){
-            let userList = document.getElementById('userList');
-            userList.innerHTML = '';
-            
-            input = document.getElementById('messagesUserSearch').value;
-            let formData = new FormData();
-            
-            formData.append('Search',input);
-        
-            
-            detailsDataAjax('/admin/message/alluser/index',formData,'POST','indexAllUserData','Nan','Nan','Nan','Nan');
-        
-          }
+        /**
+        *Show all users 
+        * @param {string} userId - ইউজার আইডি বা guest_uuid
+        */
+        window.indexAllUser = function (){
+          let userList = document.getElementById('userList');
+          userList.innerHTML = '';
+          
+          input = document.getElementById('messagesUserSearch').value;
+          let formData = new FormData();
+          
+          formData.append('Search',input);
+      
+          
+          detailsDataAjax('/admin/message/alluser/index',formData,'POST','indexAllUserData','Nan','Nan','Nan','Nan');
+      
+        }
         indexAllUser();
-
+        /**
+        *Show all users data 
+        */
         window.indexAllUserData = function ( response ){
         
           
@@ -60,7 +65,10 @@
              
           })
         }
-        //open user chat 
+        /**
+        *Show user chat
+        * @param {string} userId - ইউজার আইডি বা guest_uuid
+        */
         function openChat(userId) {
           
         
@@ -74,7 +82,9 @@
               formData.append('userId',userId);
               detailsDataAjax('/admin/index/user/message',formData,'POST','openCahtData','Nan','Nan','Nan','Nan');
          }
-        
+        /**
+        *Show user chat data
+        */
         window.openCahtData = function( response ){
           // Header change
           //document.getElementById('chatUserId').innerText =  `${ response.user !== null ? response.user.name : response[0].guest_id }`;
@@ -113,7 +123,9 @@
              scrollToBottom();
           
         }
-        
+        /**
+        *Go back to users list for mobile 
+        */
         function backToUsers() {
              indexAllUser();
         
@@ -123,94 +135,101 @@
         
         
          }
-
-          function sendMessage() {
-            
-            const input = document.getElementById('messageInput');
-            const message = input.value.trim();
-            if (message === '') {
-                return;
-            }
+        /**
+        *Send message 
+        *with AttachmentFile
+        *admin node
+        */
+        function sendMessage() {
           
-            let hiddenInput = document.getElementById('hiddenInput');
-          
-            let formData = new FormData();
-                formData.append('message',message);
-                formData.append('userId',hiddenInput.value);
-          
-                detailsDataAjax('/admin/message/create',formData,'POST','indexAllUser','Nan','Nan','Nan','Nan');
-          
-          
-            const messageBox =  document.getElementById('messages');
-          
-            const div = document.createElement('div');
-          
-            div.className = 'message sent';
-            div.innerText = message;
-            
-            messageBox.appendChild(div);
-            input.value = '';
-            messageBox.scrollTop =
-                messageBox.scrollHeight;
+          const input = document.getElementById('messageInput');
+          const message = input.value.trim();
+          if (message === '') {
+              return;
           }
-
-
-          $(document).on("change", "#AttachmentFile", function (event) {
-            const input = event.target;
-            const files = Array.from(input.files);
-            let AttachmentPreview = document.getElementById('AttachmentPreview');
-            AttachmentPreview.innerHTML = "";
-            AttachmentPreview.style.setProperty('display', 'flex', 'important');
-           
-            if (files.length > 0) {
-              files.forEach((file, index) => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                  // 1. একটা wrapper div বানালাম
-                  const wrapper = document.createElement('div');
-                  wrapper.className = 'preview-item';
+        
+          let hiddenInput = document.getElementById('hiddenInput');
+        
+          let formData = new FormData();
+              formData.append('message',message);
+              formData.append('userId',hiddenInput.value);
+        
+              detailsDataAjax('/admin/message/create',formData,'POST','indexAllUser','Nan','Nan','Nan','Nan');
+        
+        
+          const messageBox =  document.getElementById('messages');
+        
+          const div = document.createElement('div');
+        
+          div.className = 'message sent';
+          div.innerText = message;
           
-                  // 2. img বানালাম
-                  const img = document.createElement('img');
-                  img.src = e.target.result;
-          
-                  // 3. ক্রস বাটন বানালাম
-                  const btn = document.createElement('button');
-                  btn.type = 'button';
-                  btn.className = 'remove-btn';
-                  btn.innerHTML = '✕';
-                  btn.setAttribute('data-index', index);
-          
-                  // 4. বাটনে ক্লিক করলে কি হবে
-                  btn.onclick = function() {
-                    // a. প্রিভিউ থেকে ডিলিট
-                    wrapper.remove();
-          
-                    // b. input থেকে ফাইলটা ডিলিট - DataTransfer দিয়ে
-                    const dt = new DataTransfer();
-                    const remainingFiles = Array.from(input.files);
-                    remainingFiles.forEach((f, i) => {
-                        if (i !== index) {
-                            dt.items.add(f);
-                        }
-                    });
-                    input.files = dt.files;
+          messageBox.appendChild(div);
+          input.value = '';
+          messageBox.scrollTop =
+              messageBox.scrollHeight;
+        }
+        /**
+        *Preview selected attachment files
+        * Remove selected attachment file on cross button click
+        */
+        $(document).on("change", "#AttachmentFile", function (event) {
+          const input = event.target;
+          const files = Array.from(input.files);
+          let AttachmentPreview = document.getElementById('AttachmentPreview');
+          AttachmentPreview.innerHTML = "";
+          AttachmentPreview.style.setProperty('display', 'flex', 'important');
          
-                    if (AttachmentPreview.querySelectorAll('.preview-item').length === 0) {
-                      AttachmentPreview.style.setProperty('display', 'none', 'important');
-                    }
-                  };
-      
-                  wrapper.appendChild(img);
-                  wrapper.appendChild(btn);
-                  AttachmentPreview.appendChild(wrapper);
+          if (files.length > 0) {
+            files.forEach((file, index) => {
+              const reader = new FileReader();
+              reader.onload = function(e) {
+                // 1. একটা wrapper div বানালাম
+                const wrapper = document.createElement('div');
+                wrapper.className = 'preview-item';
+        
+                // 2. img বানালাম
+                const img = document.createElement('img');
+                img.src = e.target.result;
+        
+                // 3. ক্রস বাটন বানালাম
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'remove-btn';
+                btn.innerHTML = '✕';
+                btn.setAttribute('data-index', index);
+        
+                // 4. বাটনে ক্লিক করলে কি হবে
+                btn.onclick = function() {
+                  // a. প্রিভিউ থেকে ডিলিট
+                  wrapper.remove();
+        
+                  // b. input থেকে ফাইলটা ডিলিট - DataTransfer দিয়ে
+                  const dt = new DataTransfer();
+                  const remainingFiles = Array.from(input.files);
+                  remainingFiles.forEach((f, i) => {
+                      if (i !== index) {
+                          dt.items.add(f);
+                      }
+                  });
+                  input.files = dt.files;
+       
+                  if (AttachmentPreview.querySelectorAll('.preview-item').length === 0) {
+                    AttachmentPreview.style.setProperty('display', 'none', 'important');
+                  }
                 };
-                reader.readAsDataURL(file);
-              });
-            }
-          });
-
-        // Enter চাপলে message send
+    
+                wrapper.appendChild(img);
+                wrapper.appendChild(btn);
+                AttachmentPreview.appendChild(wrapper);
+              };
+              reader.readAsDataURL(file);
+            });
+          }
+        });
+        /**
+        * Input uI
+        */
         document
           .getElementById('messageInput')
           .addEventListener('keydown', function(e) {
@@ -220,8 +239,10 @@
               }
         
           }); 
-
-          window.scrollToBottom =  function() {   
+        /**
+        * Scroll chat to bottom
+        */
+        window.scrollToBottom =  function() {   
             const chat = document.querySelector('#messages');
             chat.scrollTop = chat.scrollHeight;
           }
