@@ -152,24 +152,18 @@
           let formData = new FormData();
             formData.append('message',message);
             formData.append('userId',hiddenInput.value);
-
-
-             if(AttachmentFile.value !== null){
-                 for (let i = 0; i < AttachmentFile.files.length; i++) {
-          
-                  let imgfile =  AttachmentFile.files[i];
-                  const compressedBlobAll = await compressWithCanvas(imgfile);
-          
-                  formData.append('Attachmentimg[]',compressedBlobAll , imgfile.name);
-          
-                }
-               }
-
-
-
-          
+            if(AttachmentFile.value !== null){
+               for (let i = 0; i < AttachmentFile.files.length; i++) {
         
-              detailsDataAjax('/admin/message/create',formData,'POST','indexAllUser','Nan','Nan','Nan','Nan');
+                let imgfile =  AttachmentFile.files[i];
+                const compressedBlobAll = await compressWithCanvas(imgfile);
+        
+                formData.append('Attachmentimg[]',compressedBlobAll , imgfile.name);
+          
+              }
+            }
+
+          detailsDataAjax('/admin/message/create',formData,'POST','indexAllUser','Nan','Nan','Nan','Nan');
         
         
           const messageBox =  document.getElementById('messages');
