@@ -197,14 +197,23 @@ $(document).on("change", "#AttachmentFile", function (event) {
                       }
                   });
                   input.files = dt.files;
-                    console.log(input.files.length);
+                   
+
+
+                if (AttachmentPreview.querySelectorAll('.preview-item').length === 0) {
+                  AttachmentPreview.style.setProperty('display', 'none', 'important');
+                }
+
+
+
+
                       
                   // c. যদি আর কোনো ফাইল না থাকে, প্রিভিউ বক্স লুকাও
-                  if (input.files.length < 1) {
+                  // if (input.files.length < 1) {
 
-                      AttachmentPreview.style.setProperty('display', 'none', 'important');
+                  //     AttachmentPreview.style.setProperty('display', 'none', 'important');
                       
-                  }
+                  // }
               };
 
               wrapper.appendChild(img);
