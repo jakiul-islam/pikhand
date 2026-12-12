@@ -198,8 +198,8 @@ class MessageController  extends Controller
            } 
 
            
-          if ($request->hasFile('myltipulImg')) {
-            foreach ($request->file('myltipulImg') as $file) {
+          if ($request->hasFile('Attachmentimg')) {
+            foreach ($request->file('Attachmentimg') as $file) {
               // Validate each file
               $validateFile = Validator::make(
                 ['file' => $file],
