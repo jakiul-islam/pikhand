@@ -197,7 +197,8 @@ $(document).on("change", "#AttachmentFile", function (event) {
                       }
                   });
                   input.files = dt.files;
-                    console.log(input.files.length);
+                    console.log(files.length);
+                      
                   // c. যদি আর কোনো ফাইল না থাকে, প্রিভিউ বক্স লুকাও
                   if (input.files.length < 1) {
 
