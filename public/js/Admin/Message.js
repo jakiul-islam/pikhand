@@ -136,9 +136,7 @@
         
          }
         /**
-        *Send message 
-        *with AttachmentFile
-        *admin node
+        * Send message to selected user
         */
         function sendMessage() {
           
@@ -228,7 +226,7 @@
           }
         });
         /**
-        * Input uI
+        * Send message when Enter key is pressed
         */
         document
           .getElementById('messageInput')
