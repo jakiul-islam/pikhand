@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
 
 use App\Services\ImageService;
 
+use App\Models\Admin\Attachment;
 use App\Models\admin\adminModels;
 use App\Models\Admin\message;
 use App\Models\admin\product;
