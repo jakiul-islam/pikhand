@@ -196,6 +196,48 @@ class MessageController  extends Controller
                   'admin_note' => $request->message,
                 ]);
            } 
+
+          if ($request->hasFile('myltipulImg')) {
+            foreach ($request->file('myltipulImg') as $file) {
+              // Validate each file
+              $validateFile = Validator::make(
+                ['file' => $file],
+                [
+                  'file' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:20480', // 20MB
+                ]
+              );
+              if ($validateFile->fails()) {
+                return response()->json([
+                  'status' => false,
+                  'message' => 'Validation Error on File',
+                  'errors' => $validateFile->errors()->all(),
+                ], 401);
+              }
+              // Store file
+              
+    
+                $Imgpath = $imageService->upload(
+                    $file,
+                    'Attachment',
+                    1200,
+                    80
+                  );
+
+               $Attachment_uuid = Str::uuid()->toString();
+              
+              // Insert into database
+              Attachment::create([
+                'uuid'       => $Attachment_uuid,
+                'Message_uuid' => $new_uuid,
+                'Attachment' => $Imgpath,
+              ]);
+            }
+          
+          } 
+
+
+
+
         }
         
         return response()->json([
