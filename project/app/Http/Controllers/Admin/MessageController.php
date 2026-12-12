@@ -154,7 +154,7 @@ class MessageController  extends Controller
     }
 
 
-   public function MessageCreate(request $request){
+   public function MessageCreate(request $request , ImageService $imageService ){
       $validate_message =Validator::make(
         $request->all(),
           [
