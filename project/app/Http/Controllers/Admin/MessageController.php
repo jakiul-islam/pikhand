@@ -197,6 +197,7 @@ class MessageController  extends Controller
                 ]);
            } 
 
+           
           if ($request->hasFile('myltipulImg')) {
             foreach ($request->file('myltipulImg') as $file) {
               // Validate each file
