@@ -142,6 +142,8 @@
           
           const input = document.getElementById('messageInput');
           const AttachmentFile = document.getElementById('AttachmentFile');
+          let AttachmentPreview = document.getElementById('AttachmentPreview');
+          
           const message = input.value.trim();
           if (message === '') {
               return;
@@ -164,8 +166,9 @@
             }
 
           detailsDataAjax('/admin/message/create',formData,'POST','indexAllUser','Nan','Nan','Nan','Nan');
-        
-        
+
+          
+          AttachmentPreview.style.setProperty('display', 'none', 'important');
           const messageBox =  document.getElementById('messages');
         
           const div = document.createElement('div');
