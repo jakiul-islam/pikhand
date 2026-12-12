@@ -210,12 +210,6 @@
             }
           });
 
-
-
-
-
-
-
         // Enter চাপলে message send
         document
           .getElementById('messageInput')
@@ -226,8 +220,6 @@
               }
         
           }); 
-
-
 
           window.scrollToBottom =  function() {   
             const chat = document.querySelector('#messages');
