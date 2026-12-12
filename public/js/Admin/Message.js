@@ -138,7 +138,7 @@
         /**
         * Send message to selected user
         */
-        function sendMessage() {
+        window.sendMessage = async function() {
           
           const input = document.getElementById('messageInput');
           const AttachmentFile = document.getElementById('AttachmentFile');
