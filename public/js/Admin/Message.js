@@ -90,10 +90,7 @@
           //document.getElementById('chatUserId').innerText =  `${ response.user !== null ? response.user.name : response[0].guest_id }`;
           // Pure JavaScript
 
-          console.log(response);
-          
-
-
+         
 
           document.getElementById('chatUserId').innerText = `${response.user !== null ? response.user.name : response.userMessageIndex[0].guest_id}`;
         
@@ -109,6 +106,16 @@
                     ${MessageIndex.Message == null ? MessageIndex.admin_note : MessageIndex.Message}
                 </div>
             `);
+            
+            if(MessageIndex.attachments !== null ){
+               $.each(response.userMessageIndex, function(index, MessageIndex) {
+                 
+               })
+            }
+
+
+            
+
            })
             // Active user
             document.querySelectorAll('.user').forEach(user => {
