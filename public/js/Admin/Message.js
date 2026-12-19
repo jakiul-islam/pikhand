@@ -111,7 +111,7 @@
                $.each(MessageIndex.attachments, function(index, attachmentindex) {
                   $("#messages").append(`
                       <div class="message ${MessageIndex.Message == null ? 'sent' : 'received'} ">
-                          ${MessageIndex.Message == null ? MessageIndex.admin_note : MessageIndex.Message}
+                        ${ attachmentindex.}
                       </div>
                   `);
                })
