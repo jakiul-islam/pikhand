@@ -45,7 +45,10 @@ class message extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
-
+    // Message.php model e
+    public function attachments() {
+        return $this->hasMany(Attachment::class, 'Message_uuid', 'uuid');
+    }
     /**
      * Admin
      */
