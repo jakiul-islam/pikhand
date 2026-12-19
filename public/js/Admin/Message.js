@@ -193,6 +193,27 @@
           input.value = '';
           messageBox.scrollTop =
               messageBox.scrollHeight;
+          
+           if (files.length > 0) {
+            files.forEach((file, index) => {
+              const reader = new FileReader();
+              reader.onload = function(e) {
+                // 1. একটা wrapper div বানালাম
+                const wrapper = document.createElement('div');
+                wrapper.className = 'preview-item';
+        
+                // 2. img বানালাম
+                const img = document.createElement('img');
+                img.src = e.target.result;
+        
+                wrapper.appendChild(img);
+              
+                div.appendChild(wrapper);
+              };
+              reader.readAsDataURL(file);
+            });
+          }
+
         }
         /**
         *Preview selected attachment files
