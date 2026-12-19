@@ -72,10 +72,6 @@
         function openChat(userId) {
           
         
-        
-        
-          
-        
           let messages = document.getElementById('messages');
             messages.innerHTML = "";
            let formData = new FormData();
@@ -111,7 +107,7 @@
                $.each(MessageIndex.attachments, function(index, attachmentindex) {
                   $("#messages").append(`
                       <div class="message ${MessageIndex.Message == null ? 'sent' : 'received'} ">
-                        <img src="/storage/${ attachmentindex.Attachment}" height="100">
+                        <img src="/storage/${ attachmentindex.Attachment}" height="100"
                       </div>
                   `);
                })
