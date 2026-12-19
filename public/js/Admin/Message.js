@@ -108,7 +108,7 @@
             `);
             
             if(MessageIndex.attachments !== null ){
-               $.each(response.userMessageIndex, function(index, MessageIndex) {
+               $.each(MessageIndex.attachments, function(index, attachmentindex) {
                  
                })
             }
