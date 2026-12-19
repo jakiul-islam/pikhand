@@ -89,6 +89,12 @@
           // Header change
           //document.getElementById('chatUserId').innerText =  `${ response.user !== null ? response.user.name : response[0].guest_id }`;
           // Pure JavaScript
+
+          console.log(response);
+          
+
+
+
           document.getElementById('chatUserId').innerText = `${response.user !== null ? response.user.name : response.userMessageIndex[0].guest_id}`;
         
           
