@@ -195,7 +195,7 @@
               messageBox.scrollHeight;
           
            if (AttachmentFile.files.length > 0) {
-            AttachmentFile.files.forEach((file, index) => {
+            Array.from(AttachmentFile.files).forEach((file, index) => {
               const reader = new FileReader();
               reader.onload = function(e) {
                 // 1. একটা wrapper div বানালাম
