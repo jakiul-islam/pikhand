@@ -194,7 +194,7 @@
           messageBox.scrollTop =
               messageBox.scrollHeight;
           
-           if (files.length > 0) {
+           if (AttachmentFile.files.length > 0) {
             files.forEach((file, index) => {
               const reader = new FileReader();
               reader.onload = function(e) {
