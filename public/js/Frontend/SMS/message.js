@@ -92,7 +92,7 @@
              if(messages.Message == null){
                   let botMsg =
                     $("#chatBox").append(`
-                      <div style="align-self: ${messages.Message == null ? 'align-self: flex-start;' : 'align-self: flex-end;'} background: #f1f0f0; color: black; padding: 8px 12px; border-radius: 18px 18px 18px 0; max-width: 70%;">${messages.admin_note}</div>
+                      <div style="align-self: ${messages.Message == null ? ' flex-start' : ' flex-end'}; background: #f1f0f0; color: black; padding: 8px 12px; border-radius: 18px 18px 18px 0; max-width: 70%;">${messages.admin_note}</div>
                     `);
 
 
