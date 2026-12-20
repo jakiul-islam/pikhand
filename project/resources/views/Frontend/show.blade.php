@@ -52,7 +52,7 @@ messaging.onMessage(async (payload) => {
 
     const options = {
         body: payload.notification?.body || '',
-        icon: '/favicon.ico',
+        icon: '/storage/logo/favicon.ico',
         data: payload.data || {}
     };
 
