@@ -16,7 +16,7 @@ class NotificationController extends Controller
       
         $response = $firebase->sendNotification(
             $request->token,
-            'Pikhand',
+            'Pikhand 11',
             'A new product add and 50 % off this product ',
         );
 
