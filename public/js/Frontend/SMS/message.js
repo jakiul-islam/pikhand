@@ -83,7 +83,7 @@
           }
   
           setTimeout(function(){
-            fetchDataAjax('/user/message/index','post','messageData','Nan');
+         //   fetchDataAjax('/user/message/index','post','messageData','Nan');
           }, 500);
         
           window.messageData = function( response ){
