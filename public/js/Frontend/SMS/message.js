@@ -89,22 +89,13 @@
           window.messageData = function( response ){
 
             $.each(response.message, function(index, messages) {
-             if(messages.Message == null){
-                  let botMsg =
+     
                     $("#chatBox").append(`
-                      <div style="align-self: ${messages.Message == null ? ' flex-start' : ' flex-end'}; background: #f1f0f0; color: black; padding: 8px 12px; border-radius: 18px 18px 18px 0; max-width: 70%;"> ${messages.Message == null ? messages.admin_note : messages.Message}${messages.admin_note}</div>
+                      <div style="align-self: ${messages.Message == null ? ' flex-start' : ' flex-end'}; background: #f1f0f0; color: black; padding: 8px 12px; border-radius: 18px 18px 18px 0; max-width: 70%;"> ${messages.Message == null ? messages.admin_note : messages.Message}</div>
                     `);
 
-
-
-
-
-               
                     $("#chatBox").scrollTop($("#chatBox")[0].scrollHeight);
-             }else{
-                 let userMsg = `<div style=" background: #0084ff; color: white; padding: 8px 12px; border-radius: 18px 18px 0 18px; max-width: 70%;">${messages.Message}</div>`;
-                 $("#chatBox").append(userMsg);
-             }
+           
           })
             scrollToBottom();
 
