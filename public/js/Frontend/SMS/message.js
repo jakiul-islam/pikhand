@@ -93,7 +93,7 @@
             $.each(response.message, function(index, messages) {
      
                     $("#chatBox").append(`
-                      <div style="align-self: ${messages.Message == null ? ' flex-start' : ' flex-end'}; background: #f1f0f0; color: black; padding: 8px 12px; border-radius: 18px 18px 18px 0; max-width: 70%;"> ${messages.Message == null ? messages.admin_note : messages.Message}</div>
+                      <div style="align-self: ${messages.Message == null ? ' flex-start' : ' flex-end ; background: 0084ff; '} background: #f1f0f0; color: black; padding: 8px 12px; border-radius: 18px 18px 18px 0; max-width: 70%;"> ${messages.Message == null ? messages.admin_note : messages.Message}</div>
                     `);
 
                     $("#chatBox").scrollTop($("#chatBox")[0].scrollHeight);
