@@ -52,7 +52,7 @@ messaging.onMessage(async (payload) => {
 
     const options = {
         body: payload.notification?.body || '',
-        icon: '/storage/logo/favicon.ico',
+        icon: 'https://www.pikhand.com/storage/logo/favicon.ico',
         data: payload.data || {}
     };
 
