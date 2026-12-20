@@ -101,7 +101,7 @@
               if(messages.attachments !== null){
                 $.each(messages.attachments, function(index, attachmentsimg) {
                   $("#chatBox").append(`
-                      <div style="align-self: ${messages.Message == null ? ' flex-start; background: #f1f0f0;' : ' flex-end ; background: #0084ff; '}  color: black; padding: 8px 12px; border-radius: 18px 18px 18px 0; max-width: 70%;"> <img src="/storage/${ attachmentsimg.Attachment}" height="100"></div>
+                      <div style="align-self: ${messages.Message == null ? ' flex-start; background: #f1f0f0; border-radius: 18px 18px 18px 0;' : ' flex-end ; background: #0084ff; border-radius: 18px 18px 0 18px ;'}  color: black; padding: 8px 12px;  max-width: 70%;"> <img src="/storage/${ attachmentsimg.Attachment}" height="100"></div>
                     `);
                 })
               }
