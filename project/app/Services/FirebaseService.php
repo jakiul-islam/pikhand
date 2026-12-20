@@ -103,6 +103,7 @@ class FirebaseService
                         'notification' => [
                             'title' => $title,
                             'body' => $body,
+                            ''
                         ],
                     ],
                 ]
