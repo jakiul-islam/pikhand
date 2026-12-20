@@ -41,7 +41,7 @@
               formData.append('messageInput',messageInputValue);
               formData.append('sender',"user");   
           
-              detailsDataAjax('/user/message/create',formData,'POST','messageFetch','Nan','Nan','Nan','Nan');
+              detailsDataAjax('/user/message/create',formData,'POST','Nan','Nan','Nan','Nan','Nan');
              
               let AttachmentPreview = document.getElementById('AttachmentPreview');
               AttachmentPreview.style.setProperty('display', 'none', 'important');
