@@ -151,7 +151,7 @@ class messageController  extends Controller
 
        if(session()->has('user_id') ){
           $user_id =  session('user_id');
-          $Message = message::where('user_id', $user_id)->get();
+          $Message = message::with('attachments')->where('user_id', $user_id)->get();
         }else{
           if(request()->hasCookie('user_guest_uuid')){
             $indexdata = json_decode(
@@ -160,7 +160,7 @@ class messageController  extends Controller
               );
              $gust_uuid_for_index = $indexdata['guest_uuid'] ?? null;
              if ($gust_uuid_for_index) {
-               $Message = message::where('guest_uuid', $gust_uuid_for_index)->get();
+               $Message = message::with('attachments')->where('guest_uuid', $gust_uuid_for_index)->get();
              }else{
                $Message = collect();
              }
