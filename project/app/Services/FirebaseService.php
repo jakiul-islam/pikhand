@@ -103,7 +103,7 @@ class FirebaseService
                         'notification' => [
                             'title' => $title,
                             'body' => $body,
-                            https://www.pikhand.com/product/123
+                            https://www.pikhand.com/
                         ],
                     ],
                 ]
