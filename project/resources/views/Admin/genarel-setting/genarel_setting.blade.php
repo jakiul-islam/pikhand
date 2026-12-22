@@ -28,7 +28,7 @@
         <h1>web name  </h1>
         <h3 id='WebNameshow'> </h3>
         <h1>web logo </h1>
-        <img id="WebLogoshow">
+        <img id="WebLogoshow" height="100" width="100">
         <button class="edit-button btn btn-primary" type="button" 
         data-bs-toggle="modal" data-bs-target="#InsertLogo">
           insert logo
