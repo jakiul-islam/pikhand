@@ -28,7 +28,7 @@ class WebLogoController extends Controller
         return response()->json([
           'status' => false,
           'message'=>'Validation Error Is',
-          'errors' =>$validateUser->errors()->all(),
+          'errors' =>$validateData->errors()->all(),
         ],401);
       }else{
         $chack = web_logo::count();
