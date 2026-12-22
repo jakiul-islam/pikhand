@@ -22,7 +22,7 @@
           let WebLogoFile =  $('#Web_Logo')[0].files[0];
           const compressedLogo = await compressWithCanvas(WebLogoFile);
 
-
+ 
           formData.append('Web_Logo', compressedLogo, WebLogoFile.name);
         }
 
