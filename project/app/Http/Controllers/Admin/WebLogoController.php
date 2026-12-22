@@ -57,7 +57,7 @@ class WebLogoController extends Controller
             
             return response()->json([
               'status' => true,
-              'message'=>dd($Newpath),
+              'message'=>'Web info update Successfull',
             ],200);
             
           }else{
