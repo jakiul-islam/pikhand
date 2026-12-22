@@ -107,11 +107,7 @@ class FirebaseService
 
                         ],
 
-          'notification' => [
-    'title' => $title,
-    'body' => $body,
-    'image' => 'https://www.pikhand.com/storage/logo/icon-192.png',
-],
+          
               
       'data' => [
     'url' => 'https://www.pikhand.com', // এখানেও লিংক
