@@ -107,7 +107,7 @@ class FirebaseService
 
                         ],
 
-                          'data' => [
+                     'data' => [
                         'url' => 'https://www.pikhand.com', // এখানেও লিংক
                         'click_action' => 'https://www.pikhand.com',
                     ],
