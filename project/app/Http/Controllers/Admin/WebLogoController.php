@@ -73,7 +73,7 @@ class WebLogoController extends Controller
           ]);
           
           return response()->json([
-            'ststus' => true,
+            'status' => true,
             'massege'=>'insert img Successfull',
           ],200);
           
