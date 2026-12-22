@@ -18,7 +18,7 @@ use App\Models\Admin\web_logo;
 class WebLogoController extends Controller
 {
   public function insertWebLogo(request $request , ImageService $imageService){
-      $validateUser =Validator::make(
+      $validateData =Validator::make(
         $request->all(),
           [
             'webName'     => 'required',
