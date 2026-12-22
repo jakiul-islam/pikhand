@@ -111,7 +111,7 @@ class FirebaseService
                         'url' => 'https://www.pikhand.com', // এখানেও লিংক
                         'click_action' => 'https://www.pikhand.com',
                     ],
-                          'webpush' => [
+                   'webpush' => [
                         'fcm_options' => [
                             'link' => 'https://www.pikhand.com', // Chrome এর জন্য এটা মাস্ট
                         ],
