@@ -89,7 +89,7 @@
               <label>web name</label><br>
               <input type="text" id='webName' value=""><br>
               <label>Web logo</label> <br>
-              <input type="file" class='' id="Web_Iogo">
+              <input type="file" class='' id="Web_Logo">
               <img id="logoPreview" height="100" >
             </div>
             <div class="modal-footer">
