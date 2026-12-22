@@ -23,7 +23,7 @@
           const compressedLogo = await compressWithCanvas(WebLogoFile);
 
 
-          formData.append('Web_Iogo',);
+          formData.append('Web_Iogo', compressedLogo, WebLogoFile.name);
         }
 
         sendDataAjax('/admin/insertWebLogo',formData,'post','fetchWebLogo','Nan','insertWebLogobutton','Insert logo','InsertLogo');
