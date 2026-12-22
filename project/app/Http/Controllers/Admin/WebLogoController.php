@@ -71,7 +71,14 @@ class WebLogoController extends Controller
             ],200);
           }
         }else{
-          $path = $request->file('Web_Iogo')->store('logo', 'public');
+            $file = $request->file('Web_Logo');
+
+            // ফাইলের আসল extension টা নাও - png হলে png, jpg হলে jpg
+            $filename = 'logo.' . $file->getClientOriginalExtension();
+            
+            // ফোল্ডার, ফাইলের নাম, ডিস্ক
+            $Newpath = $file->storeAs('logo', $filename, 'public');
+           
     
           $user = web_logo::create([
             'name'        =>$request->webName,
