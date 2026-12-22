@@ -66,7 +66,7 @@ class WebLogoController extends Controller
             ]);
             
             return response()->json([
-              'ststus' => true,
+              'status' => true,
               'massege'=>'name update Successfull',
             ],200);
           }
