@@ -16,14 +16,14 @@
       async function insertWebLogo(){
         let formData = new FormData();
         formData.append('webName', $('#webName').val());
-        if( $('#Web_Iogo')[0].files[0] ){
+        if( $('#Web_Logo')[0].files[0] ){
           
          
-          let WebLogoFile =  $('#Web_Iogo')[0].files[0];
+          let WebLogoFile =  $('#Web_Logo')[0].files[0];
           const compressedLogo = await compressWithCanvas(WebLogoFile);
 
 
-          formData.append('Web_Iogo', compressedLogo, WebLogoFile.name);
+          formData.append('Web_Logo', compressedLogo, WebLogoFile.name);
         }
 
 
