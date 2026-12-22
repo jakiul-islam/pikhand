@@ -37,6 +37,12 @@ class WebLogoController extends Controller
         if($chack > 0){
           if( isset($request->Web_Logo)){
             
+
+            $editeimagePath = storage_path('app/public/' . $logo->logo);
+            File::delete($editeimagePath);
+            
+            
+
             $file = $request->file('Web_Logo');
 
             // ফাইলের আসল extension টা নাও - png হলে png, jpg হলে jpg
@@ -46,9 +52,6 @@ class WebLogoController extends Controller
             $Newpath = $file->storeAs('logo', $filename, 'public');
            
             
-            
-            $editeimagePath = storage_path('app/public/' . $logo->logo);
-            File::delete($editeimagePath);
             
             $logo->update([
               'name'      =>$request->webName,
