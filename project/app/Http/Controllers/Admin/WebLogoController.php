@@ -26,7 +26,7 @@ class WebLogoController extends Controller
       );
       if($validateUser->fails()){
         return response()->json([
-          'ststus' => false,
+          'status' => false,
           'message'=>'Validation Error Is',
           'errors' =>$validateUser->errors()->all(),
         ],401);
