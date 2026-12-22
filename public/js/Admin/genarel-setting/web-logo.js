@@ -24,12 +24,16 @@
 
  
           formData.append('Web_Logo', compressedLogo, WebLogoFile.name);
-        }
 
-         alert(compressedLogo, WebLogoFile.name);
+
+          alert(compressedLogo, WebLogoFile.name);
 
 
         
+        
+        }
+
+         
         sendDataAjax('/admin/insertWebLogo',formData,'post','fetchWebLogo','Nan','insertWebLogobutton','Insert logo','InsertLogo');
       }
         
