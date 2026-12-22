@@ -18,8 +18,10 @@
         formData.append('webName', $('#webName').val());
         if( $('#Web_Iogo')[0].files[0] ){
           
-          $('#Web_Iogo')[0].files[0]
-          
+         
+          let WebLogoFile =  $('#Web_Iogo')[0].files[0];
+          const compressedLogo = await compressWithCanvas(WebLogoFile);
+
 
           formData.append('Web_Iogo',);
         }
