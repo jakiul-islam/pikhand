@@ -57,7 +57,7 @@ class WebLogoController extends Controller
             
             return response()->json([
               'status' => true,
-              'massege'=>'Web info update Successfull',
+              'message'=>'Web info update Successfull',
             ],200);
             
           }else{
@@ -67,7 +67,7 @@ class WebLogoController extends Controller
             
             return response()->json([
               'status' => true,
-              'massege'=>'name update Successfull',
+              'message'=>'name update Successfull',
             ],200);
           }
         }else{
@@ -87,7 +87,7 @@ class WebLogoController extends Controller
           
           return response()->json([
             'status' => true,
-            'massege'=>'insert img Successfull',
+            'message'=>'insert img Successfull',
           ],200);
           
         }
