@@ -13,7 +13,7 @@
     
     //insert logo 
     
-      function insertWebLogo(){
+      async function insertWebLogo(){
         let formData = new FormData();
         formData.append('webName', $('#webName').val());
         if( $('#Web_Iogo')[0].files[0] ){
