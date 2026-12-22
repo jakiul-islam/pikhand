@@ -17,7 +17,11 @@
         let formData = new FormData();
         formData.append('webName', $('#webName').val());
         if( $('#Web_Iogo')[0].files[0] ){
-          formData.append('Web_Iogo', $('#Web_Iogo')[0].files[0]);
+          
+          $('#Web_Iogo')[0].files[0]
+          
+
+          formData.append('Web_Iogo',);
         }
 
         sendDataAjax('/admin/insertWebLogo',formData,'post','fetchWebLogo','Nan','insertWebLogobutton','Insert logo','InsertLogo');
