@@ -57,7 +57,7 @@ class WebLogoController extends Controller
             
             return response()->json([
               'status' => true,
-              'message'=>'Web info update Successfull',
+              'message'=>dd($request->hasFile('Web_Logo'), $request->file('Web_Logo'), $request->all()),
             ],200);
             
           }else{
