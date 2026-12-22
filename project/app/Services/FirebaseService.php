@@ -103,8 +103,35 @@ class FirebaseService
                         'notification' => [
                             'title' => $title,
                             'body' => $body,
-                            
+                            'click_action' => 'https://www.pikhand.com', // এখানে লিংক
+
                         ],
+
+          'notification' => [
+    'title' => $title,
+    'body' => $body,
+    'image' => 'https://www.pikhand.com/storage/logo/icon-192.png',
+],
+              
+      'data' => [
+    'url' => 'https://www.pikhand.com', // এখানেও লিংক
+    'click_action' => 'https://www.pikhand.com',
+],
+      'webpush' => [
+    'fcm_options' => [
+        'link' => 'https://www.pikhand.com', // Chrome এর জন্য এটা মাস্ট
+    ],
+],
+
+
+
+
+              
+
+
+
+              
+
                     ],
                 ]
             );
