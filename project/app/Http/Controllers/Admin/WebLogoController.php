@@ -37,7 +37,13 @@ class WebLogoController extends Controller
         if($chack > 0){
           if( isset($request->Web_Iogo)){
             
-            $Newpath = $request->file('Web_Iogo')->store('logo', 'public');
+            $file = $request->file('Web_Logo');
+
+            // ফাইলের আসল extension টা নাও - png হলে png, jpg হলে jpg
+            $filename = 'logo.' . $file->getClientOriginalExtension();
+            
+            // ফোল্ডার, ফাইলের নাম, ডিস্ক
+            $Newpath = $file->storeAs('logo', $filename, 'public');
            
             
             
