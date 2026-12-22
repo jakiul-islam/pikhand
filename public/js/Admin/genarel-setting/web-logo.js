@@ -1,4 +1,4 @@
-      document.getElementById('Web_Iogo').addEventListener('change', function(event) {
+      document.getElementById('Web_Iogo').addEventListener('change', async function(event) {
         const file = event.target.files[0];
         if (file) {
             const reader = new FileReader();
