@@ -35,7 +35,7 @@ class WebLogoController extends Controller
         $logo = web_logo::first();
         
         if($chack > 0){
-          if( isset($request->Web_Iogo)){
+          if( isset($request->Web_Logo)){
             
             $file = $request->file('Web_Logo');
 
