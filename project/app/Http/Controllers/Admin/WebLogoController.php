@@ -77,7 +77,7 @@ class WebLogoController extends Controller
             $filename = 'logo.' . $file->getClientOriginalExtension();
             
             // ফোল্ডার, ফাইলের নাম, ডিস্ক
-            $Newpath = $file->storeAs('logo', $filename, 'public');
+            $path = $file->storeAs('logo', $filename, 'public');
            
     
           $user = web_logo::create([
