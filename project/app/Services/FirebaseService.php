@@ -103,7 +103,7 @@ class FirebaseService
                         'notification' => [
                             'title' => $title,
                             'body' => $body,
-                            'click_action' => 'https://www.pikhand.com', // এখানে লিংক
+                            
 
                         ],
 
