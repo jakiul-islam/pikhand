@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class GuestUser extends Model
+{
+    protected $fillable = [
+        'guest_uuid',
+        'ip_address',
+        'user_agent',
+        'last_activity_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'last_activity_at' => 'datetime',
+        ];
+    }
+}
