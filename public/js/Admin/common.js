@@ -1,9 +1,11 @@
 //guest user data insert 
         window.guestUserCreate = function(){
-           alert('guest deta create ');
+          console.log('guest user data create');
+          alert('guest deta create ');
           detailsDataAjax('/guest/user/create',formData,'post','Nan','Nan','Nan','Nan','Nan');
          
         }
+        guestUserCreate()
       //alert section
       
       window.showalert = function( alert1, color, id ){
