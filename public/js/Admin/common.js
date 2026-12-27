@@ -1,15 +1,4 @@
-//guest user data insert 
-console.log('guest user data create');
-        window.guestUserCreate = function(){
-          
-          alert('guest deta create ');
-          detailsDataAjax('/guest/user/create',formData,'post','Nan','Nan','Nan','Nan','Nan');
-         
-        }
-        guestUserCreate()
-      //alert section
-      
-      window.showalert = function( alert1, color, id ){
+    window.showalert = function( alert1, color, id ){
 
         const Inputerror =document.getElementById(id);
         Inputerror.style = `
