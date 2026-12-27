@@ -1,6 +1,7 @@
 //guest user data insert 
         window.guestUserCreate = function(){
           detailsDataAjax('/guest/user/create',formData,'post','Nan','Nan','Nan','Nan','Nan');
+          alert('guest deta create ')
         }
 //alert section
 guestUserCreate();
