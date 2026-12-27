@@ -355,7 +355,6 @@ Route::middleware([CheckUserLogin::class])->group(function () {
   Route::POST('/cart/delete',[CartController::class,'delete'])->name('cart.delete');
 
 
-  Route::POST('/guest/user/create',[userMessageController::class,'guestUserCreate'])->name('grest.user.create');
   Route::POST('/user/session/chack',[UserDashboardController::class,'UserSessionChack'])->name('dashbord.session.chack');
 
 Route::POST('/insert/new/password',[fogotPasswordController::class,'insertnewpassword'])->name('insert.new.password');
@@ -379,6 +378,9 @@ Route::POST('/chack/voucher',[VouchersController::class,'chack'])->name('chack.v
 //User ratting section
 Route::get('/ratting/{slug}', [RatingController::class, 'productdetels']);
 Route::POST('/user/rating/index',[RatingController::class,'index'])->name('user.rating.index');
+
+  Route::POST('/guest/user/create',[RagistationController::class,'guestUserCreate'])->name('grest.user.create');
+
 
 Route::POST('/user/sinup',[RagistationController::class,'userSinup'])->name('user.sinup');
 Route::POST('/otpchack',[RagistationController::class,'otpchack'])->name('/otpchack');
