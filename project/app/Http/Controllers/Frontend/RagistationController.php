@@ -240,16 +240,14 @@ class RagistationController extends Controller
     //guest user create 
     public function guestUserCreate(){
       $uuid = Str::uuid()->toString();
+      $Guestuuid = Str::uuid()->toString();
       $user = GuestUser::insert([
         'uuid' => $uuid,
-            'email'=>$request->email,
-            'google_id' => 'email login',
-            'otp_code' =>$otp,
-            'status' => 0 ,
-            'uuid'   => $uuid,
-            'Login_time' => now(),
-            'Logout_time' => now(),
-            'created_at'=> now(),
+        'guest_uuid'=>$Guestuuid,
+        'ip_address'   => 'nan',
+        'Login_time' => now(),
+        'Logout_time' => now(),
+        'created_at'=> now(),
                                 
       ])
     }
