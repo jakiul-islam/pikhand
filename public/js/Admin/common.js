@@ -1,6 +1,6 @@
 //guest user data insert 
         window.guestUserCreate = function(){
-          sendDataAjax('/admin/brand/create',formData,'post','brandFetch','Nan','insertBrand','Add new','brandCreateForm');
+          detailsDataAjax('/admin/brand/create',formData,'post','brandFetch','Nan','insertBrand','Add new','brandCreateForm');
         }
 //alert section
       window.showalert = function( alert1, color, id ){
