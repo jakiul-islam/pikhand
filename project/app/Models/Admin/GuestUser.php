@@ -5,7 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 class GuestUser extends Model
-{
+{   
+   protected $table = 'users';
     protected $fillable = [
         'guest_uuid',
         'ip_address',
