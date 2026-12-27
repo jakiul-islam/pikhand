@@ -1,6 +1,7 @@
 //guest user data insert 
+console.log('guest user data create');
         window.guestUserCreate = function(){
-          console.log('guest user data create');
+          
           alert('guest deta create ');
           detailsDataAjax('/guest/user/create',formData,'post','Nan','Nan','Nan','Nan','Nan');
          
