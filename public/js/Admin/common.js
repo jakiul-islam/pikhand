@@ -1,4 +1,8 @@
-      //alert section
+//guest user data insert 
+window.guestUserCreate = function(){
+  
+}
+//alert section
       window.showalert = function( alert1, color, id ){
 
         const Inputerror =document.getElementById(id);
