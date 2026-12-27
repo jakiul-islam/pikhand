@@ -378,7 +378,7 @@ Route::POST('/chack/voucher',[VouchersController::class,'chack'])->name('chack.v
 //User ratting section
 Route::get('/ratting/{slug}', [RatingController::class, 'productdetels']);
 Route::POST('/user/rating/index',[RatingController::class,'index'])->name('user.rating.index');
-
+   //guest user create 
   Route::POST('/guest/user/create',[RagistationController::class,'guestUserCreate'])->name('grest.user.create');
 
 
