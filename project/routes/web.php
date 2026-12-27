@@ -381,7 +381,7 @@ Route::POST('/user/rating/index',[RatingController::class,'index'])->name('user.
    //guest user create 
   Route::POST('/guest/user/create',[RagistationController::class,'guestUserCreate'])->name('grest.user.create');
 
-
+   
 Route::POST('/user/sinup',[RagistationController::class,'userSinup'])->name('user.sinup');
 Route::POST('/otpchack',[RagistationController::class,'otpchack'])->name('/otpchack');
 Route::POST('/userinfosend',[RagistationController::class,'userinfosend'])->name('/userinfosend');
