@@ -247,7 +247,7 @@ class RagistationController extends Controller
         'ip_address'   => 'nan',
         'user_agent' => 'nan',
         'last_activity_at' => 'nan',
-        'created_at'=> now(),
+     
                                 
       ])
     }
