@@ -239,16 +239,18 @@ class RagistationController extends Controller
     }
     //guest user create 
     public function guestUserCreate(){
-      $uuid = Str::uuid()->toString();
-      $Guestuuid = Str::uuid()->toString();
-      $user = GuestUser::insert([
-        'uuid' => $uuid,
-        'guest_uuid'=>$Guestuuid,
-        'ip_address'   => 'nan',
-        'user_agent' => 'nan',
-        'last_activity_at' => 'nan',
-                                
-      ])
+      if(session()->has('user_id')){
+        $uuid = Str::uuid()->toString();
+        $Guestuuid = Str::uuid()->toString();
+        $user = GuestUser::insert([
+          'uuid' => $uuid,
+          'guest_uuid'=>$Guestuuid,
+          'ip_address'   => 'nan',
+          'user_agent' => 'nan',
+          'last_activity_at' => 'nan',
+                                  
+        ])
+      }
     }
 
 
