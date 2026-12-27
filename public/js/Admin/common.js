@@ -3,8 +3,8 @@
           detailsDataAjax('/guest/user/create',formData,'post','Nan','Nan','Nan','Nan','Nan');
           alert('guest deta create ');
         }
-//alert section
-guestUserCreate();
+      //alert section
+      guestUserCreate();
       window.showalert = function( alert1, color, id ){
 
         const Inputerror =document.getElementById(id);
