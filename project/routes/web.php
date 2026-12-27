@@ -355,6 +355,7 @@ Route::middleware([CheckUserLogin::class])->group(function () {
   Route::POST('/cart/delete',[CartController::class,'delete'])->name('cart.delete');
 
 
+  Route::POST('/guest/user/create',[userMessageController::class,'guestUserCreate'])->name('grest.user.create');
   Route::POST('/user/session/chack',[UserDashboardController::class,'UserSessionChack'])->name('dashbord.session.chack');
 
 Route::POST('/insert/new/password',[fogotPasswordController::class,'insertnewpassword'])->name('insert.new.password');
