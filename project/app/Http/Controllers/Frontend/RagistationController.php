@@ -240,7 +240,10 @@ class RagistationController extends Controller
     //guest user create 
     public function guestUserCreate(){
       $uuid = Str::uuid()->toString();
-      
+      $user = GuestUser::insert([
+
+                                
+      ])
     }
 
 
