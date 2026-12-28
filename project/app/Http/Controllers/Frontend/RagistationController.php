@@ -17,7 +17,7 @@ use App\Mail\sendgmail;
 
 use App\Models\User;
 use App\Models\user_address;
-use App\Models\admin\GuestUse;
+use App\Models\Admin\GuestUse;
 
 class RagistationController extends Controller
 {
