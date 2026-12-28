@@ -245,6 +245,7 @@ class RagistationController extends Controller
         $user = GuestUser::insert([
           'guest_uuid'=>$Guestuuid,
           'ip_address'   => 'nan',
+          'session_id'   => 'nan',
           'user_agent' => 'nan',
           'last_activity_at' => 'nan',
                                   
