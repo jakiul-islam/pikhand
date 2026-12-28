@@ -2,7 +2,7 @@
         window.guestUserCreate = function(){
           
           
-          fetchDataAjax('/guest/user/create',formData,'post','Nan','Nan','Nan','Nan','Nan');
+          fetchDataAjax('/guest/user/create','post','Nan','Nan');
          
         }
         guestUserCreate()
