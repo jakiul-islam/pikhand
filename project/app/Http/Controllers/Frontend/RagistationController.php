@@ -240,6 +240,8 @@ class RagistationController extends Controller
     //guest user create 
     public function guestUserCreate(){
       if(session()->has('user_id')){
+        
+      }else{
         $uuid = Str::uuid()->toString();
         $Guestuuid = Str::uuid()->toString();
         $user = GuestUser::create([
