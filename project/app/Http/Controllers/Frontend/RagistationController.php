@@ -255,9 +255,14 @@ class RagistationController extends Controller
 
         if($user){
           return response()->json([
-              'status' => false,
+              'status' => true,
               'message'=>$user,
             ],200);
+        }else{
+          return response()->json([
+              'status' => true,
+               'errors' => $user,
+          ])
         }
 
         
