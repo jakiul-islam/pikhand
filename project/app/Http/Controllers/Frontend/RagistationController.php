@@ -238,7 +238,7 @@ class RagistationController extends Controller
      }
     }
     //guest user create 
-    public function guestUserCreate(){
+    public function guestUserCreate( request $request ){
       if(session()->has('user_id')){
         
       }else{
