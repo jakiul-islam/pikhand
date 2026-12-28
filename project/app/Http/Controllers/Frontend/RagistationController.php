@@ -250,6 +250,17 @@ class RagistationController extends Controller
           'last_activity_at' => 'nan',
                                   
         ]);
+
+
+
+        if($user){
+          return response()->json([
+              'status' => false,
+              'message'=>$user,
+            ],200);
+        }
+
+        
       }
     }
 
