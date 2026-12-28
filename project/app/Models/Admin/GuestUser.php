@@ -10,6 +10,7 @@ class GuestUser extends Model
     protected $fillable = [
         'guest_uuid',
         'ip_address',
+        'session_id',
         'user_agent',
         'last_activity_at',
     ];
