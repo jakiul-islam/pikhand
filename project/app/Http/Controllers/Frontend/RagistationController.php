@@ -259,10 +259,7 @@ class RagistationController extends Controller
               'message'=>$user,
             ],200);
         }else{
-          return response()->json([
-              'status' => true,
-               'errors' => $user,
-          ],200);
+         
           }
         }
 
