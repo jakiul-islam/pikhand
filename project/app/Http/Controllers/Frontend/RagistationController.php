@@ -262,7 +262,8 @@ class RagistationController extends Controller
           return response()->json([
               'status' => true,
                'errors' => $user,
-          ])
+          ]);
+          }
         }
 
         
