@@ -8,7 +8,6 @@ class GuestUser extends Model
 {   
    protected $table = 'guest_users';
     protected $fillable = [
-        'uuid'
         'guest_uuid',
         'ip_address',
         'user_agent',
