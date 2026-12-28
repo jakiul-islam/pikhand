@@ -12,7 +12,7 @@
 
     <title>{{ $webseo->site_title }} | pikhand</title>
     <meta name="description" content="{{ $webseo->default_meta_description }}">
-    <link rel="icon" type="image/png" href="{{asset($webseo->favicon)}}">
+    <link rel="icon" type="image/png" href="{{$webseo->favicon}}">
     <!--optional-->
     <meta property="og:title" content="{{ $webseo->default_meta_title }}">
     <meta property="og:description" content="{{ $webseo->default_meta_description }}">
