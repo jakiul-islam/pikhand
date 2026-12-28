@@ -250,8 +250,8 @@ class RagistationController extends Controller
           'guest_uuid'=>$Guestuuid,
           'ip_address'   => $ip,
           'session_id'   => $uuid,
-          'user_agent' => 'nan',
-          'last_activity_at' => 'nan',
+          'user_agent' => $user_agent,
+          'last_activity_at' => now(),
                                   
         ]);
 
