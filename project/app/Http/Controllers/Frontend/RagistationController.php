@@ -244,6 +244,7 @@ class RagistationController extends Controller
       }else{
         $uuid = Str::uuid()->toString();
         $Guestuuid = Str::uuid()->toString();
+        $ip = $request->ip();
         $user = GuestUser::create([
           'guest_uuid'=>$Guestuuid,
           'ip_address'   => 'nan',
