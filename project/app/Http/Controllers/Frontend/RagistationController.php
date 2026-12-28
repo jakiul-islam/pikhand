@@ -243,7 +243,6 @@ class RagistationController extends Controller
         $uuid = Str::uuid()->toString();
         $Guestuuid = Str::uuid()->toString();
         $user = GuestUser::insert([
-          'uuid' => $uuid,
           'guest_uuid'=>$Guestuuid,
           'ip_address'   => 'nan',
           'user_agent' => 'nan',
