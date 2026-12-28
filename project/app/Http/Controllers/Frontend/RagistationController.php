@@ -247,7 +247,7 @@ class RagistationController extends Controller
         $ip = $request->ip();
         $user = GuestUser::create([
           'guest_uuid'=>$Guestuuid,
-          'ip_address'   => 'nan',
+          'ip_address'   => $ip,
           'session_id'   => 'nan',
           'user_agent' => 'nan',
           'last_activity_at' => 'nan',
