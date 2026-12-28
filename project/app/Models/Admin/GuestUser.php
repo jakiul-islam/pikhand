@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class GuestUser extends Model
 {   
-   protected $table = 'users';
+   protected $table = 'guest_users';
     protected $fillable = [
         'uuid'
         'guest_uuid',
