@@ -266,8 +266,6 @@ class RagistationController extends Controller
           }
         }
 
-        
-      }
     }
 
 
