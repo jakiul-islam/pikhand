@@ -249,7 +249,7 @@ class RagistationController extends Controller
           'user_agent' => 'nan',
           'last_activity_at' => 'nan',
                                   
-        ])
+        ]);
       }
     }
 
