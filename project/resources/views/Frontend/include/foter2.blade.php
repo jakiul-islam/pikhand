@@ -312,7 +312,9 @@
     <p class="text-center" style="line-height:0.3;">by <b>Jakiul islam</b></p>
      <p class="text-center"><a class="link" href="">privice</a>   <a
      class="link" href="">Jakiul islam</a></p>
- 
+ <script>
+    window.isUserLoggedIn = @json(session()->has('user_id'));
+</script>
    <!-- bootstrap js link -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <!--  <script src="https://kit.fontawesome.com/aa8d5355f9.js" crossorigin="anonymous"></script> -->
