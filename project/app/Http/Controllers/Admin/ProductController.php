@@ -274,25 +274,25 @@ class ProductController extends Controller
         }else{
           
           $editfile = $request->file('editProductImg');
-          $product_img = product::where('id',$request->editProductId)->first();
+          $product_img = product::findOrFail($request->editProductId);
 
-          
-          Storage::disk('public')->delete($product_img->image); 
-
-          
           $editImgPath = $imageService->upload(
-                  $editfile,
-                  'productDifolt',
-                  1200,
-                  80
-              );
+              $editfile,
+              'productDifolt',
+              1200,
+              80
+          );
           
+          $oldImage = $product_img->image;
           
           $product_img->update([
-            'image' => $editImgPath,
+              'image' => $editImgPath,
           ]);
           
-          
+          if ($oldImage) {
+              Storage::disk('public')->delete($oldImage);
+          }
+                    
         
         }
       }
