@@ -274,7 +274,9 @@ class ProductController extends Controller
         }else{
           
           $editfile = $request->file('editProductImg');
+          $product_img = product::where('id',$request->editProductId)->first();
 
+          
           Storage::disk('public')->delete($product_img->image); 
 
           
@@ -285,7 +287,6 @@ class ProductController extends Controller
                   80
               );
           
-          $product_img = product::where('id',$request->editProductId)->first();
           
           $product_img->update([
             'image' => $editImgPath,
