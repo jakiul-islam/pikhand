@@ -311,7 +311,7 @@ class ProductController extends Controller
         $product = product::where('id',$request->editProductId)->first();
         $product->update([
           'name' => $request->editProductName,
-          'slug' => $request->editProductName,
+          'slug' => $request->editProductKeyword,
           'mata_title' => $request->editProductmetatitle,
           'price' => $request->editProductPrice,
           'discount' => $request->editProductDiscount,
