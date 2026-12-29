@@ -238,39 +238,47 @@ class RagistationController extends Controller
      }
     }
     //guest user create 
-    public function guestUserCreate( request $request ){
-      if(session()->has('user_id')){
-        
-      }else{
-        $uuid = Str::uuid()->toString();
-        $Guestuuid = Str::uuid()->toString();
-        $ip = $request->ip();
-        $user_agent  = $request->userAgent();
-        
-        $user = GuestUser::create([
-          'guest_uuid'=>$Guestuuid,
-          'session_id'   => $uuid,
-          'user_agent' => $user_agent,
-          'last_activity_at' => now(),
-                                  
-        ]);
-
-
-
-        if($user){
-          return response()->json([
-              'status' => true,
-              'message'=>$user,
-            ],200);
-        }else{
-          return response()->json([
-              'status' => true,
-               'errors' => $user,
-          ],200);
-          }
+   public function guestUserCreate(Request $request)
+    {
+        // Login করা থাকলে Guest তৈরি হবে না
+        if (session()->has('user_id')) {
+            return response()->json([
+                'status' => false,
+                'message' => 'User already logged in'
+            ], 200);
         }
-
+    
+        // নতুন Guest UUID
+        $guestUuid = Str::uuid()->toString();
+    
+        // Session ID
+        $sessionId = Str::uuid()->toString();
+    
+        // Guest তৈরি
+        $user = GuestUser::create([
+            'guest_uuid' => $guestUuid,
+            'session_id' => $sessionId,
+            'user_agent' => $request->userAgent(),
+            'last_activity_at' => now(),
+        ]);
+    
+        if ($user) {
+            return response()->json([
+                'status' => true,
+                'message' => 'Guest user created successfully',
+                'guest' => [
+                    'guest_uuid' => $user->guest_uuid,
+                    'session_id' => $user->session_id,
+                ]
+            ], 200);
+        }
+    
+        return response()->json([
+            'status' => false,
+            'message' => 'Guest user creation failed'
+        ], 500);
     }
+
 
 
 
