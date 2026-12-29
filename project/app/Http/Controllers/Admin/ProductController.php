@@ -274,7 +274,10 @@ class ProductController extends Controller
         }else{
           
           $editfile = $request->file('editProductImg');
-  
+
+          Storage::disk('public')->delete($product_img->image); 
+
+          
           $editImgPath = $imageService->upload(
                   $editfile,
                   'productDifolt',
@@ -288,7 +291,7 @@ class ProductController extends Controller
             'image' => $editImgPath,
           ]);
           
-          Storage::disk('public')->delete($product_img->image); 
+          
         
         }
       }
