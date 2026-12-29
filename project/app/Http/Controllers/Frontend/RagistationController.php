@@ -246,6 +246,7 @@ class RagistationController extends Controller
         $Guestuuid = Str::uuid()->toString();
         $ip = $request->ip();
         $user_agent  = $request->userAgent();
+        
         $user = GuestUser::create([
           'guest_uuid'=>$Guestuuid,
           'session_id'   => $uuid,
