@@ -72,7 +72,7 @@ class SeoController extends Controller
         $validateUser =Validator::make(
           $request->all(),
             [
-              'favicon' => 'required|image|mimes:jpeg,png,jpg,gif|max:10250',
+              'favicon' => 'required|image|mimes:ico|max:10250',
             ]
         );
         if($validateUser->fails()){
