@@ -16,12 +16,7 @@
 
         let seoupdatebutton = document.getElementById('seoupdatebutton');
         
-        seoupdatebutton.disabled=true
-        seoupdatebutton.innerHTML=`
-          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-          <span role="status">Loading...</span>
-        `;
-        
+      
          let formData = new FormData();
             
             
