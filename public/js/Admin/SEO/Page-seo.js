@@ -27,7 +27,7 @@
             formData.append('page_canonical_url', page_canonical_url);
             formData.append('page_robots_meta', page_robots_meta);
         
-        sendDataAjax('/admin/pageSEOinsert',formData,'post','pageSeoIndex','Nan','insertBrand','Add new','brandCreateForm');
+        sendDataAjax('/admin/pageSEOinsert',formData,'post','pageSeoIndex','Nan','pageSEOInsertButton','Save SEO','page_seo_model');
         
         
           $.ajax({
