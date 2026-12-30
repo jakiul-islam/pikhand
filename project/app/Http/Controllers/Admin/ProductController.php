@@ -361,7 +361,7 @@ class ProductController extends Controller
 
         
         return response()->json([
-          'ststus' => true,
+          'status' => true,
           'message'=>'product updata Successfull',
           'product' =>$product,
         ],200);
