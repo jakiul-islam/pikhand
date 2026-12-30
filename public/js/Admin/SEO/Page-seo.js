@@ -32,7 +32,7 @@
         
       }
       
-      function page_fetch_seo(){
+      function pageSeoIndex(){
         $('.editor-modal').remove(); 
           $.ajax({
             url : '/admin/page_fetch_seo',
@@ -172,7 +172,7 @@
             }
           });
       } 
-      page_fetch_seo();
+      pageSeoIndex();
       
       
       // edite page seo setting
@@ -280,7 +280,7 @@
          let formData = new FormData();
          
           formData.append('deleteid', deleteid);
-       sendDataAjax('/admin/deletepageSEO',formData,'post','pageSeoIndex','Nan','pageSEOInsertButton','Save SEO','page_seo_model');
+       sendDataAjax('/admin/deletepageSEO',formData,'post','pageSeoIndex','Nan','Nan','delete','page_seo_model');
         
           $.ajax({
             url : '/admin/deletepageSEO',
