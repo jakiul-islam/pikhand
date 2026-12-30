@@ -12,19 +12,10 @@
         let bing_webmaster = document.getElementById('bing_webmaster').value;
         let schema_organization = document.getElementById('schema_organization_input').value;
 
-
-      
         alert(schema_organization);
 
-
-
-
-        
-
         let default_og_image = document.getElementById('default_og_image');
-        
-        
-        
+
         let seoupdatebutton = document.getElementById('seoupdatebutton');
         
         seoupdatebutton.disabled=true
@@ -39,10 +30,7 @@
              if ( default_og_image.files.length > 0 ) {
                     formData.append('default_og_image', default_og_image.files[0]);
                 }
-            
-            
-            
-            
+   
             formData.append('site_name', site_name);
             formData.append('site_title', site_title);
             formData.append('site_tagline', site_tagline);
