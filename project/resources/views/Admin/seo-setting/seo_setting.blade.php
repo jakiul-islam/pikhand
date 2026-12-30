@@ -167,7 +167,7 @@
                       </tr>
                       <tr>
                         <td><label for="favicon">Favicon (URL)</label></td>
-                        <td><input type="text" class="form-control" id="favicon" ></td>
+                        <td><input type="file" class="form-control" id="favicon" ></td>
                       </tr>
                       <tr>
                         <td><label for="google_analytics_id">Google Analytics ID</label></td>
