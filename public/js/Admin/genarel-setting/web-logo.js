@@ -51,7 +51,7 @@
         WebLogoshow.src           = `/storage/${response.logo}`;
       }
     
-      compressForPng = function(file) {
+      compressForAll = function(file) {
         return new Promise((resolve) => {
             const img = new Image();
             img.src = URL.createObjectURL(file);
