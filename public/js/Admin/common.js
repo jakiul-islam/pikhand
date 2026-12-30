@@ -244,64 +244,37 @@ window.compressWithCanvas = function(file) {
 }
 
 
-compressForFavicon = function(file) {
-    return new Promise((resolve, reject) => {
-
-        // ICO সরাসরি আপলোড হবে
-        if (file.type === 'image/x-icon' ||
-            file.name.toLowerCase().endsWith('.ico')) {
-            resolve(file);
-            return;
-        }
-
-        const img = new Image();
-        const objectURL = URL.createObjectURL(file);
-
-        img.src = objectURL;
-
-        img.onload = () => {
-
-            const canvas = document.createElement('canvas');
-
-            const MAX_SIZE = 256;
-
-            let width = img.width;
-            let height = img.height;
-
-            const scale = Math.min(
-                MAX_SIZE / width,
-                MAX_SIZE / height,
-                1
-            );
-
-            width = Math.round(width * scale);
-            height = Math.round(height * scale);
-
-            canvas.width = width;
-            canvas.height = height;
-
-            const ctx = canvas.getContext('2d');
-
-            ctx.drawImage(img, 0, 0, width, height);
-
-            canvas.toBlob((blob) => {
-
-                URL.revokeObjectURL(objectURL);
-
-                if (!blob) {
-                    reject(new Error('Favicon compression failed'));
-                    return;
+ compressForPng = function(file) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.src = URL.createObjectURL(file);
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const MAX_WIDTH = 1024;
+                let width = img.width;
+                let height = img.height;
+    
+                if (width > MAX_WIDTH) {
+                    height *= MAX_WIDTH / width;
+                    width = MAX_WIDTH;
                 }
-
-                resolve(blob);
-
-            }, file.type, file.type === 'image/png' ? undefined : 0.8);
-        };
-
-        img.onerror = () => {
-            URL.revokeObjectURL(objectURL);
-            reject(new Error('Invalid favicon image'));
-        };
-    });
-};
+    
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+    
+                // PNG হলে PNG ই রাখো, JPG হলে JPG বানাও
+                if (file.type === 'image/png') {
+                    canvas.toBlob((blob) => {
+                        resolve(blob);
+                    }, 'image/png'); // PNG এ quality কাজ করে না, শুধু সাইজ ছোট হয়
+                } else {
+                    canvas.toBlob((blob) => {
+                        resolve(blob);
+                    }, 'image/jpeg', 0.7);
+                }
+            };
+        });
+    }
 
