@@ -37,8 +37,7 @@
              if (compressedBlob) {
                   formData.append('favicon', compressedBlob, favicon.name);
               }
-                formData.append('imageInput', compressedBlob, favicon.name);
-             }
+     
             formData.append('google_analytics_id', google_analytics_id);
             formData.append('google_search_console', google_search_console);
             formData.append('bing_webmaster', bing_webmaster);
