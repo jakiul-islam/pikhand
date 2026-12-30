@@ -65,7 +65,7 @@
               $('#default_meta_title').val(response.seo_settings.default_meta_title);
               $('#default_meta_description').val(response.seo_settings.default_meta_description);
               $('#hidden_og_image').val(response.seo_settings.default_og_image);
-              $('#favicon').val(response.seo_settings.favicon);
+           //   $('#favicon').val(response.seo_settings.favicon);
               $('#google_analytics_id').val(response.seo_settings.google_analytics_id);
               $('#google_search_console').val(response.seo_settings.google_search_console);
               $('#bing_webmaster').val(response.seo_settings.bing_webmaster);
