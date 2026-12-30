@@ -280,7 +280,8 @@
          let formData = new FormData();
          
           formData.append('deleteid', deleteid);
-      
+       sendDataAjax('/admin/deletepageSEO',formData,'post','pageSeoIndex','Nan','pageSEOInsertButton','Save SEO','page_seo_model');
+        
           $.ajax({
             url : '/admin/deletepageSEO',
             type :'POST',
