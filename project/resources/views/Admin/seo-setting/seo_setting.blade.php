@@ -190,7 +190,7 @@
                        <div class="alartdiv"  id='faildalert'>
                       </div>
                       
-                    <button onclick="updateseo();" id='seoupdatebutton' type="submit">Save SEO Settings</button>
+                    <button onclick="updateseo();" id='seoupdatebutton' type="submit">Save SEO</button>
                 </form>
               
               
