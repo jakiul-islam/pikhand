@@ -42,8 +42,60 @@
             formData.append('bing_webmaster', bing_webmaster);
             formData.append('schema_organization', schema_organization);
         
-                sendDataAjax('/admin/brand/create',formData,'post','brandFetch','Nan','insertBrand','Add new','brandCreateForm');
+                sendDataAjax('/admin/update_seo',formData,'post','brandFetch','Nan','insertBrand','Add new','brandCreateForm');
         
+          $.ajax({
+            url : '/admin/update_seo',
+            type :'POST',
+            processData: false,
+            contentType: false,
+            data: formData,
+            headers: {
+              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            },
+            success:function(response){
+             /* $('#site_name').val('');
+              $('#site_tagline').val('');
+              $('#default_meta_title').val('');
+              $('#default_meta_description').val('');
+              $('#default_og_image').val('');
+              $('#favicon').val('');
+              $('#google_analytics_id').val('');
+              $('#google_search_console').val('');
+              $('#bing_webmaster').val('');
+              $('#schema_organization').val('');
+              */
+              
+              seoupdatebutton.disabled=false;
+              seoupdatebutton.innerHTML=`
+                Save SEO Settings
+              `;
+          
+              var modal = bootstrap.Modal.getInstance($('#name')[0]);
+              modal.hide();
+             // categoryFetch();
+             
+             fetch_seo();
+              showalert( ' Default SEO date update successful' , '#ffffff', 'faildalert' );
+            },
+            error:function(xhr,status,error){
+              //alert ('Error:'+ xhr.responseText);
+                const response = JSON.parse(xhr.responseText);
+                seoupdatebutton.disabled=false;
+                seoupdatebutton.innerHTML=`
+                  Save SEO Settings
+                `;
+                
+                showalert( response.errors , '#ffffff', 'faildalert' );
+                
+                
+                /*Inputerrors.innerHTML = response.message;
+                Inputerror.innerHTML = response.errors;
+                Inputerror.style.color='red';
+                Inputerrors.style.color='red';*/
+                console.log(xhr.responseText);
+            }
+          });
       }
       
       
