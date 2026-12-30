@@ -281,50 +281,7 @@
          
           formData.append('deleteid', deleteid);
           sendDataAjax('/admin/deletepageSEO',formData,'post','pageSeoIndex','Nan','Nan','delete','deletebutton_'+deleteid);
-        
-          $.ajax({
-            url : '/admin/deletepageSEO',
-            type :'POST',
-            processData: false,
-            contentType: false,
-            data: formData,
-            headers: {
-              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-            },
-            success:function(response){
-            
-              deletebutton.disabled=false;
-              deletebutton.innerHTML=`
-                delete
-              `;
-          
-              var modal = bootstrap.Modal.getInstance(document.querySelector('.deleteModel.show'));
-               modal.hide();
-             // categoryFetch();
-             
-             page_fetch_seo();
-             
-               showalert( 'page seo delete successfull', '#ffffff', 'pageSuccessfullalert' );
-             
-            },
-            error:function(xhr,status,error){
-              //alert ('Error:'+ xhr.responseText);
-                const response = JSON.parse(xhr.responseText);
-                deletebutton.disabled=false;
-                deletebutton.innerHTML=`
-                  delete
-                `;
-                
-               // alert(xhr.responseText);
-                
-                /*Inputerrors.innerHTML = response.message;
-                Inputerror.innerHTML = response.errors;
-                Inputerror.style.color='red';
-                Inputerrors.style.color='red';*/
-                console.log(xhr.responseText);
-                showalert( response.errors , '#ffffff', 'pagefaildalert' );
-            }
-          });
+       
         
       }
    
