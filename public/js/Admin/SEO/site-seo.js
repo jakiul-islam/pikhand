@@ -85,7 +85,7 @@
                 schema_organization.textContent = response.seo_settings.schema_organization;
 
       }
-      fetch_seo();
+      findexSiteSeo();
 
 
  document.getElementById('default_og_image').addEventListener('change', function(event) {
