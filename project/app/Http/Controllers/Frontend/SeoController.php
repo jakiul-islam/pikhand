@@ -94,9 +94,9 @@ class SeoController extends Controller
 
           
         
-          Storage::disk('public')->delete( $brand->logo); 
+          Storage::disk('public')->delete( $seo_update->logo); 
 
-          $brand_update = $brand->update([
+           $seo_update->update([
             'logo' => $Edit_img_path,
           ]);
         }
