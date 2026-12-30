@@ -7,8 +7,14 @@
        // let default_og_image = document.getElementById('default_og_image').value;
         let hidden_og_image = document.getElementById('hidden_og_image').value;
         
-     let favicon =  $('#favicon')[0].files[0];
-        const compressedBlob = await compressForFavicon(favicon);
+     // Favicon
+    let favicon = $('#favicon')[0].files[0];
+
+    let compressedBlob = null;
+
+    if (favicon) {
+        compressedBlob = await compressForFavicon(favicon);
+    }
      
         let google_analytics_id = document.getElementById('google_analytics_id').value;
         let google_search_console = document.getElementById('google_search_console').value;
