@@ -46,16 +46,7 @@
     }
       
     window.siteSeoData = function( response ){
-          $.ajax({
-            url : '/admin/fetch_seo',
-            type :'POST',
-            processData: false,
-            contentType: false,
-           // data: formData,
-            headers: {
-              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-            },
-            success:function(response){
+         
               $('#site_name').val(response.seo_settings.site_name);
               $('#site_title').val(response.seo_settings.site_title);
               $('#site_tagline').val(response.seo_settings.site_tagline);
@@ -93,25 +84,6 @@
                 let schema_organization = document.getElementById('schema_organization');
                 schema_organization.textContent = response.seo_settings.schema_organization;
 
-
-      
-
-
-
-
-
-            },
-            
-            error:function(xhr,status,error){
-              //alert ('Error:'+ xhr.responseText);
-                const response = JSON.parse(xhr.responseText);
-                /*Inputerrors.innerHTML = response.message;
-                Inputerror.innerHTML = response.errors;
-                Inputerror.style.color='red';
-                Inputerrors.style.color='red';*/
-                console.log(xhr.responseText);
-            }
-          });
       }
       fetch_seo();
 
