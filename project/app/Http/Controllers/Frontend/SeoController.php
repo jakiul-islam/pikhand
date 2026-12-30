@@ -85,12 +85,12 @@ class SeoController extends Controller
 
           $Edit_img_file = $request->file('favicon');
 
-          $Edit_img_path = $imageService->upload(
-            $Edit_img_file,
-            'logo',
-            1200,
-            80
-          );
+           // ফাইলের আসল extension টা নাও - png হলে png, jpg হলে jpg
+            $filename = 'favicon.' . $Edit_img_file ->getClientOriginalExtension();
+            
+            // ফোল্ডার, ফাইলের নাম, ডিস্ক
+            $Newpath = $file->storeAs('logo', $filename, 'public');
+           
 
           
         
