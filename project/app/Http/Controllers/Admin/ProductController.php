@@ -298,7 +298,7 @@ class ProductController extends Controller
       }
 
 
-       $productChack = product::where('name',$request->editProductName)->where('slug',$request->editProductName)->count();
+       $productCheck = product::where('id', $request->editProductId)->count();
       if($productChack > 0){
         return response()->json([
           'status' => false,
