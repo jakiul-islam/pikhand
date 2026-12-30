@@ -15,7 +15,7 @@ use App\Models\Admin\page_seo;
 class SeoController extends Controller
 {
     public function update_seo(request $request){
-      $validateUser =validator::make(
+      $validateData =validator::make(
         $request->all(),
           [
             'site_name'  => 'required|string',
@@ -31,11 +31,11 @@ class SeoController extends Controller
             'schema_organization'  =>'required|string',
           ]
       );
-      if($validateUser->fails()){
+      if($validateData->fails()){
         return response()->json([
           'ststus' => false,
           'message'=>'Validation Error Is',
-          'errors' =>$validateUser->errors()->all(),
+          'errors' =>$validateData->errors()->all(),
         ],401);
       }else{
         if(!empty($request->default_og_image)){
@@ -69,17 +69,17 @@ class SeoController extends Controller
 
       $seo_update = seo_settings::first();
       if(!empty($request->favicon)){
-        $validateUser =Validator::make(
+        $validateData =Validator::make(
           $request->all(),
             [
               'favicon' => 'required|image|mimes:ico|max:10250',
             ]
         );
-        if($validateUser->fails()){
+        if($validateData->fails()){
           return response()->json([
             'status' => false,
             'message'=> "Validation errors is",
-            'errors' =>$validateUser->errors()->all(),
+            'errors' =>$validateData->errors()->all(),
           ],401);
         }else{
 
