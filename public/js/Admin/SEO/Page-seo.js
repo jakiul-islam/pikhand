@@ -30,48 +30,6 @@
         sendDataAjax('/admin/pageSEOinsert',formData,'post','pageSeoIndex','Nan','pageSEOInsertButton','Save SEO','page_seo_model');
         
         
-          $.ajax({
-            url : '/admin/pageSEOinsert',
-            type :'POST',
-            processData: false,
-            contentType: false,
-            data: formData,
-            headers: {
-              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-            },
-            success:function(response){
-             
-             
-              pageSEOInsertButton.disabled=false;
-              pageSEOInsertButton.innerHTML=`
-                Save SEO Settings
-              `;
-          
-              var modal = bootstrap.Modal.getInstance($('#page_seo_model')[0]);
-              modal.hide();
-             // categoryFetch();
-             
-             page_fetch_seo();
-             
-               showalert( 'Insert successfull', '#ffffff', 'pageSuccessfullalert' );
-             
-            },
-            error:function(xhr,status,error){
-              //alert ('Error:'+ xhr.responseText);
-                const response = JSON.parse(xhr.responseText);
-                pageSEOInsertButton.disabled=false;
-                pageSEOInsertButton.innerHTML=`
-                  Save SEO Settings
-                `;
-                
-                /*Inputerrors.innerHTML = response.message;
-                Inputerror.innerHTML = response.errors;
-                Inputerror.style.color='red';
-                Inputerrors.style.color='red';*/
-                console.log(xhr.responseText);
-                showalert( response.errors , '#ffffff', 'pagefaildalert' );
-            }
-          });
       }
       
       function page_fetch_seo(){
