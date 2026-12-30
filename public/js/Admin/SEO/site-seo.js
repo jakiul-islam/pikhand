@@ -34,7 +34,9 @@
             formData.append('default_meta_description', default_meta_description);
            // formData.append('default_og_image', $('#default_og_image')[0].files[0]);
             formData.append('hidden_og_image', hidden_og_image);
-             if ( favicon.files.length > 0 ) {
+             if (compressedBlob) {
+                  formData.append('favicon', compressedBlob, favicon.name);
+              }
                 formData.append('imageInput', compressedBlob, favicon.name);
              }
             formData.append('google_analytics_id', google_analytics_id);
