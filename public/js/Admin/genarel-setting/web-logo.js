@@ -25,10 +25,6 @@
  
           formData.append('Web_Logo', compressedLogo, WebLogoFile.name);
 
-
-          console.log(compressedLogo, WebLogoFile.name);
-
-
         
         
         }
