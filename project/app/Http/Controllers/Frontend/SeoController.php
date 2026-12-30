@@ -65,7 +65,46 @@ class SeoController extends Controller
             
           }
         }
+
+
+      $brand = brand::where('id',$request->id)->first();
+      if(!empty($request->img)){
+        $validateUser =Validator::make(
+          $request->all(),
+            [
+              'img' => 'required|image|mimes:jpeg,png,jpg,gif|max:10250',
+            ]
+        );
+        if($validateUser->fails()){
+          return response()->json([
+            'ststus' => false,
+            'message'=> "Validation errors is",
+            'errors' =>$validateUser->errors()->all(),
+          ],401);
+        }else{
+
+          $Edit_img_file = $request->file('img');
+
+          $Edit_img_path = $imageService->upload(
+            $Edit_img_file,
+            'brand',
+            1200,
+            80
+          );
+
           
+        
+          Storage::disk('public')->delete( $brand->logo); 
+
+          $brand_update = $brand->update([
+            'logo' => $Edit_img_path,
+          ]);
+        }
+      }
+
+
+
+        
             $seo_update = seo_settings::first();
               $seo_update->update([
               'site_name'=>$request->site_name,
