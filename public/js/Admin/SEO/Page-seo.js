@@ -190,13 +190,7 @@
    
         let EditeSaveButton = document.getElementById('EditeSaveButton_'+id);
         
-      
-        
-        EditeSaveButton.disabled=true
-        EditeSaveButton.innerHTML=`
-          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-          <span role="status">Loading...</span>
-        `;
+    
         
          let formData = new FormData();
             
@@ -215,53 +209,8 @@
             formData.append('page_canonical_url', page_canonical_url);
             formData.append('page_robots_meta', page_robots_meta);
             
-        
-   
-        
-          $.ajax({
-            url : '/admin/editpageSEOinsert',
-            type :'POST',
-            processData: false,
-            contentType: false,
-            data: formData,
-            headers: {
-              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-            },
-            success:function(response){
-             
-             
-              EditeSaveButton.disabled=false;
-              EditeSaveButton.innerHTML=`
-                Save changes
-              `;
-          
-              var modal = bootstrap.Modal.getInstance(document.querySelector('.editeModel.show'));
-               modal.hide();
-             // categoryFetch();
-             
-             page_fetch_seo();
-             
-               showalert( 'update  successfull', '#ffffff', 'pageSuccessfullalert' );
-             
-            },
-            error:function(xhr,status,error){
-              //alert ('Error:'+ xhr.responseText);
-                const response = JSON.parse(xhr.responseText);
-                EditeSaveButton.disabled=false;
-                EditeSaveButton.innerHTML=`
-                  Save changes
-                `;
-                
-                alert(xhr.responseText);
-                
-                /*Inputerrors.innerHTML = response.message;
-                Inputerror.innerHTML = response.errors;
-                Inputerror.style.color='red';
-                Inputerrors.style.color='red';*/
-                console.log(xhr.responseText);
-                showalert( response.errors , '#ffffff', 'pagefaildalert' );
-            }
-          });
+        sendDataAjax('/admin/editpageSEOinsert',formData,'post','pageSeoIndex','Nan','Nan','delete','deletebutton_'+deleteid);
+      
       }
       
       //delete page seo
