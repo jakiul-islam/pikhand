@@ -1,4 +1,4 @@
-   function updateseo(){
+   async function updateseo(){
         let site_name = document.getElementById('site_name').value;
         let site_title = document.getElementById('site_title').value;
         let site_tagline = document.getElementById('site_tagline').value;
@@ -85,7 +85,66 @@
 
       }
       indexSiteSeo();
+compressForFavicon = function(file) {
+    return new Promise((resolve, reject) => {
 
+        // ICO সরাসরি আপলোড হবে
+        if (file.type === 'image/x-icon' ||
+            file.name.toLowerCase().endsWith('.ico')) {
+            resolve(file);
+            return;
+        }
+
+        const img = new Image();
+        const objectURL = URL.createObjectURL(file);
+
+        img.src = objectURL;
+
+        img.onload = () => {
+
+            const canvas = document.createElement('canvas');
+
+            const MAX_SIZE = 256;
+
+            let width = img.width;
+            let height = img.height;
+
+            const scale = Math.min(
+                MAX_SIZE / width,
+                MAX_SIZE / height,
+                1
+            );
+
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext('2d');
+
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob((blob) => {
+
+                URL.revokeObjectURL(objectURL);
+
+                if (!blob) {
+                    reject(new Error('Favicon compression failed'));
+                    return;
+                }
+
+                resolve(blob);
+
+            }, file.type, file.type === 'image/png' ? undefined : 0.8);
+        };
+
+        img.onerror = () => {
+            URL.revokeObjectURL(objectURL);
+            reject(new Error('Invalid favicon image'));
+        };
+    });
+};
 
  document.getElementById('default_og_image').addEventListener('change', function(event) {
         const file = event.target.files[0];
