@@ -309,7 +309,6 @@ class ProductController extends Controller
       }else{
       
       
-        $product = product::where('id',$request->editProductId)->first();
         $product->update([
           'name' => $request->editProductName,
           'slug' => $request->editProductKeyword,
