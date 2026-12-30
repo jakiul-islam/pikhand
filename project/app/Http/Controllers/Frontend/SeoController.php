@@ -84,7 +84,7 @@ class SeoController extends Controller
         }else{
 
           $Edit_img_file = $request->file('favicon');
-            Storage::disk('public')->delete( $seo_update->favicon); 
+           // Storage::disk('public')->delete( $seo_update->favicon); 
            // ফাইলের আসল extension টা নাও - png হলে png, jpg হলে jpg
             $filename = 'logo.' . $Edit_img_file ->getClientOriginalExtension();
             
@@ -108,7 +108,6 @@ class SeoController extends Controller
               'site_tagline'=>$request->site_tagline,
               'default_meta_title'=>$request->default_meta_title,
               'default_meta_description'=>$request->default_meta_description,
-              'favicon' => $request->favicon,
               'google_analytics_id' => $request->google_analytics_id,
               'google_search_console' => $request->google_search_console,
               'bing_webmaster' => $request->bing_webmaster,
