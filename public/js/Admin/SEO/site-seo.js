@@ -45,7 +45,7 @@
         fetchDataAjax('/admin/brand/index','post','brandData','Nan');
     }
       
-      function fetch_seo(){
+    window.siteSeoData = function( response ){
           $.ajax({
             url : '/admin/fetch_seo',
             type :'POST',
