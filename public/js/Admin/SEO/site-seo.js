@@ -23,7 +23,7 @@
          let formData = new FormData();
             
             
-             if ( default_og_image.files.length > 0 ) {
+             if ( favicon.files.length > 0 ) {
                     formData.append('default_og_image', default_og_image.files[0]);
                 }
    
