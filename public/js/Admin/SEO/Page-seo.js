@@ -268,15 +268,12 @@
       
       function deletepageseo( deleteid  ){
         
-        
         let deletebutton = document.getElementById('deletebutton_'+deleteid);
         
-     
          let formData = new FormData();
          
           formData.append('deleteid', deleteid);
           sendDataAjax('/admin/deletepageSEO',formData,'post','pageSeoIndex','Nan','Nan','delete','deletebutton_'+deleteid);
-       
-        
+      
       }
    
