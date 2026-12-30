@@ -25,6 +25,7 @@
  
           formData.append('Web_Logo', compressedLogo, WebLogoFile.name);
 
+
         
         
         }
@@ -51,7 +52,7 @@
         WebLogoshow.src           = `/storage/${response.logo}`;
       }
     
-      compressFor = function(file) {
+      compressForPng = function(file) {
         return new Promise((resolve) => {
             const img = new Image();
             img.src = URL.createObjectURL(file);
