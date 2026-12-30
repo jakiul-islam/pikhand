@@ -40,7 +40,10 @@
             sendDataAjax('/admin/update_seo',formData,'post','fetch_seo','Nan','seoupdatebutton','Save SEO','site_seo_model');
     
       }
-      
+
+    window.indexSiteSeo = function(){
+        fetchDataAjax('/admin/brand/index','post','brandData','Nan');
+    }
       
       function fetch_seo(){
           $.ajax({
