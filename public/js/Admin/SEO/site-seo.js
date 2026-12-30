@@ -1,4 +1,4 @@
- function updateseo(){
+   function updateseo(){
         let site_name = document.getElementById('site_name').value;
         let site_title = document.getElementById('site_title').value;
         let site_tagline = document.getElementById('site_tagline').value;
