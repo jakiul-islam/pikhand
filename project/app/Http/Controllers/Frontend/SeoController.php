@@ -72,12 +72,12 @@ class SeoController extends Controller
         $validateUser =Validator::make(
           $request->all(),
             [
-              'img' => 'required|image|mimes:jpeg,png,jpg,gif|max:10250',
+              'favicon' => 'required|image|mimes:jpeg,png,jpg,gif|max:10250',
             ]
         );
         if($validateUser->fails()){
           return response()->json([
-            'ststus' => false,
+            'status' => false,
             'message'=> "Validation errors is",
             'errors' =>$validateUser->errors()->all(),
           ],401);
