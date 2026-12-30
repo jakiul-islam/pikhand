@@ -201,7 +201,6 @@
   }
   document.getElementById('editProductImg').addEventListener('change', function(event) {
     
-    alert('jakiul islam')
     
     const file = event.target.files[0];
       if (file) {
