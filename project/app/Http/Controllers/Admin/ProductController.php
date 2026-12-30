@@ -298,8 +298,9 @@ class ProductController extends Controller
       }
 
 
-       $productCheck = product::where('id', $request->editProductId)->count();
-      if($productCheck > 0){
+       $product = product::find($request->editProductId);
+
+      if(!$product){
         return response()->json([
           'status' => false,
           'message'=>'Validation Error Is',
