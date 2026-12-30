@@ -42,7 +42,7 @@
             formData.append('bing_webmaster', bing_webmaster);
             formData.append('schema_organization', schema_organization);
         
-                sendDataAjax('/admin/update_seo',formData,'post','brandFetch','Nan','insertBrand','Add new','brandCreateForm');
+                sendDataAjax('/admin/update_seo',formData,'post','brandFetch','Nan','seoupdatebutton','Add new','brandCreateForm');
     
       }
       
