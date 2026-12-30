@@ -24,7 +24,7 @@ class SeoController extends Controller
             'default_meta_title' => 'required|string',
             'default_meta_description' => 'required|string',
             //'default_og_image' => 'required|string',
-            'favicon' => 'required|string',
+   
             'google_analytics_id'  =>'required|string',
             'google_search_console'  =>'required|string',
             'bing_webmaster'  =>'required|string',
