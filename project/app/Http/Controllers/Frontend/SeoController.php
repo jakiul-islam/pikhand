@@ -84,7 +84,7 @@ class SeoController extends Controller
         }else{
 
           $Edit_img_file = $request->file('favicon');
-            Storage::disk('public')->delete( $seo_update->logo); 
+            Storage::disk('public')->delete( $seo_update->favicon); 
            // ফাইলের আসল extension টা নাও - png হলে png, jpg হলে jpg
             $filename = 'logo.' . $Edit_img_file ->getClientOriginalExtension();
             
