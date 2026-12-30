@@ -61,7 +61,7 @@
        <div class="name-2">
            <h1>Site-wide SEO Settings</h1>
            <h3 onclick="fetch_seo();" style="width:300px;" class="alartdiv" id='faildalert'>successfull</h3>
-           <button class="edit-button" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#name">
+           <button class="edit-button" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#site_seo_model">
             Change
          </button>
        </div>
