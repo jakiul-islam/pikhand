@@ -93,7 +93,7 @@ class SeoController extends Controller
            
 
            $seo_update->update([
-            'favicon' => $Edit_img_path,
+            'favicon' => $Newpath,
           ]);
         }
       }
