@@ -97,7 +97,7 @@ class SeoController extends Controller
           Storage::disk('public')->delete( $seo_update->logo); 
 
            $seo_update->update([
-            'logo' => $Edit_img_path,
+            'favicon' => $Edit_img_path,
           ]);
         }
       }
