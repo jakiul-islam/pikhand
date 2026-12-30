@@ -199,12 +199,12 @@
     $('#editCheckboxvalue').val(selectedIds.join(','));
     editcategoryshow();
   }
-  document.getElementById('productImg').addEventListener('change', function(event) {
+  document.getElementById('editProductImg').addEventListener('change', function(event) {
       const file = event.target.files[0];
       if (file) {
         const reader = new FileReader();
         reader.onload = function(e) {
-          const previewImage = document.getElementById('previewImage');
+          const previewImage = document.getElementById('editPreviewImage');
           previewImage.src = e.target.result;
           previewImage.style.display = 'block';
         };
