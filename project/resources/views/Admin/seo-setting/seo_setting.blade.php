@@ -166,7 +166,7 @@
                         </td>
                       </tr>
                       <tr>
-                        <td><label for="favicon">Favicon (URL)</label></td>
+                        <td><label for="favicon">Favicon (.ico)</label></td>
                         <td><input type="file" class="form-control" id="favicon" accept=".ico,image/x-icon"></td>
                       </tr>
                       <tr>
