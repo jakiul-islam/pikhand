@@ -42,7 +42,7 @@
       }
 
     window.indexSiteSeo = function(){
-        fetchDataAjax('/admin/brand/index','post','brandData','Nan');
+        fetchDataAjax('/admin/fetch_seo','post','siteSeoData','Nan');
     }
       
     window.siteSeoData = function( response ){
