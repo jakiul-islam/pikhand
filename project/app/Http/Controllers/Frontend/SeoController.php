@@ -67,8 +67,8 @@ class SeoController extends Controller
         }
 
 
-      $brand = brand::where('id',$request->id)->first();
-      if(!empty($request->img)){
+      $seo_update = seo_settings::first();
+      if(!empty($request->favicon)){
         $validateUser =Validator::make(
           $request->all(),
             [
