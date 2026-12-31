@@ -258,7 +258,253 @@
           </div>
         </div>
         </div>
-        
+
+
+
+
+<!-- =========================================
+     DELETE PAGE SEO MODAL
+========================================= -->
+
+<div class="modal fade"
+    id="delete_page_seo_model"
+    tabindex="-1"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">Delete Page SEO</h5>
+
+                <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="deletePageSeoId">
+
+                <p>
+                    Are you sure you want to delete this Page SEO?
+                </p>
+
+                <p class="text-danger">
+                    This action cannot be undone.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button type="button"
+                    class="btn btn-danger"
+                    id="deletePageSeoButton"
+                    onclick="deletepageseo()">
+
+                    Delete
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+  
+<!-- =========================================
+     EDIT PAGE SEO MODAL
+========================================= -->
+
+<div class="modal fade"
+    id="edit_page_seo_model"
+    tabindex="-1"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">Edit Page SEO</h5>
+
+                <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <!-- Hidden SEO ID -->
+                <input type="hidden" id="editPageSeoId">
+
+
+                <!-- Page URL -->
+                <div class="mb-3">
+
+                    <label>Page URL</label>
+
+                    <input type="text"
+                        class="form-control"
+                        id="edit_page_url"
+                        placeholder="/about-us">
+
+                </div>
+
+
+                <!-- Meta Title -->
+                <div class="mb-3">
+
+                    <label>Meta Title</label>
+
+                    <input type="text"
+                        class="form-control"
+                        id="edit_page_meta_title">
+
+                </div>
+
+
+                <!-- Meta Description -->
+                <div class="mb-3">
+
+                    <label>Meta Description</label>
+
+                    <textarea
+                        class="form-control"
+                        id="edit_page_meta_description"
+                        rows="3">
+                    </textarea>
+
+                </div>
+
+
+                <!-- Meta Keywords -->
+                <div class="mb-3">
+
+                    <label>Meta Keywords</label>
+
+                    <textarea
+                        class="form-control"
+                        id="edit_page_meta_keywords"
+                        rows="3">
+                    </textarea>
+
+                </div>
+
+
+                <!-- OG Image -->
+                <div class="mb-3">
+
+                    <label>OG Image</label>
+
+                    <input type="file"
+                        class="form-control"
+                        id="edit_page_og_image"
+                        accept="image/jpeg,image/png,image/gif,image/webp">
+
+                    <img
+                        id="editPageSeoPreview"
+                        src=""
+                        alt="OG Image Preview"
+                        style="max-width:200px; max-height:120px;">
+
+                </div>
+
+
+                <!-- Canonical URL -->
+                <div class="mb-3">
+
+                    <label>Canonical URL</label>
+
+                    <input type="url"
+                        class="form-control"
+                        id="edit_page_canonical_url">
+
+                </div>
+
+
+                <!-- Robots Meta -->
+                <div class="mb-3">
+
+                    <label>Robots Meta</label>
+
+                    <select
+                        class="form-select"
+                        id="edit_page_robots_meta">
+
+                        <option value="index, follow">
+                            index, follow
+                        </option>
+
+                        <option value="noindex, follow">
+                            noindex, follow
+                        </option>
+
+                        <option value="index, nofollow">
+                            index, nofollow
+                        </option>
+
+                        <option value="noindex, nofollow">
+                            noindex, nofollow
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+                    Close
+                </button>
+
+                <button type="button"
+                    class="btn btn-primary"
+                    id="editPageSeoSaveButton"
+                    onclick="editpageseo()">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+                                                
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="{{ asset('public/js/Admin/common.js') }} " ></script>
