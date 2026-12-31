@@ -48,6 +48,7 @@ class ProductPaginateController extends Controller
       'subcategoryall' =>  $subcategoryall,
       'rating'         =>$rating,
       'weblogo'         =>$weblogo,
+      'webseo' => $webseo,
     ]);
   }
   
