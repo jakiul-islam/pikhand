@@ -77,12 +77,13 @@
               <th scope="col">Tagline</th>
               <th scope="col">Default Meta Title</th>
               <th scope="col">Default Meta Description</th>
-              <th scope="col">Default OG Image</th>
-              <th scope="col">Favicon</th>
               <th scope="col">Google Analytics ID</th>
               <th scope="col">Search Console Code</th>
               <th scope="col">Webmaster Code</th>
               <th scope="col">Schema Organization JSON</th>
+              <th scope="col">Default OG Image</th>
+              <th scope="col">Favicon</th>
+
             </tr>
           </thead>
           <tbody class="table-group-divider" id='show_seodata'>
