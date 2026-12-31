@@ -49,7 +49,7 @@
             formData.append('bing_webmaster', bing_webmaster);
             formData.append('schema_organization', schema_organization);
         
-            sendDataAjax('/admin/update_seo',formData,'post','fetch_seo','Nan','seoupdatebutton','Save SEO','site_seo_model');
+            sendDataAjax('/admin/update_seo',formData,'post','indexSiteSeo','Nan','seoupdatebutton','Save SEO','site_seo_model');
     
       }
 
