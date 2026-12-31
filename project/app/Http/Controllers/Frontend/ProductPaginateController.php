@@ -36,7 +36,11 @@ class ProductPaginateController extends Controller
     $subcategoryall = product_subcategories::get();
     $rating = product_reviews::get();
     $weblogo = web_logo::first();
-   
+    $webseo = seo_settings::where('page_url','https://www.pikhand.com/ALL-PRODUCTS')->first() 
+
+
+
+    
     return view('Frontend.all_product', [
       'posts' => $posts,
       'productcount' => $productcount,
