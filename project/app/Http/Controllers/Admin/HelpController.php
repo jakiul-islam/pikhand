@@ -56,10 +56,11 @@ class HelpController extends Controller
     
     public function Help(){
       $Help = help::first();
-      $webseo = seo_settings::where()->first() 
+      $webseo = seo_settings::where('page_url','https://www.pikhand.com/help')->first() 
         
       return view('Frontend.help', [
         'Help' => $Help,
+        'webseo' => $webseo,
       ]);
     }
     
