@@ -72,7 +72,7 @@
               $('#bing_webmaster').val(response.seo_settings.bing_webmaster);
               $('#schema_organization_input').val(response.seo_settings.schema_organization);
               
-              $('previewImage').src = `/storage/${response.seo_settings.default_og_image}`;
+              $('#previewImage').attr('src', `/storage/${response.seo_settings.default_og_image}`);
               
               let show_seodata = document.getElementById('show_seodata');
             
