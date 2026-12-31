@@ -12,7 +12,7 @@
  <link rel="stylesheet" href="{{ asset('css/Help.css') }}">
 </head>
 <body>
-  <a href="/home" class="nav-link"><i class="bi bi-arrow-left"
+  <a href="/" class="nav-link"><i class="bi bi-arrow-left"
   style="font-size:25px;"></i></a>
     <img align='center' src="/storage/{{$webInfo->logo}}" alt="Picklet
            Logo" class='logo' >
