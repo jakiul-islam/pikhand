@@ -4,7 +4,7 @@
 ========================================== */
 
 async function updateseo() {
-
+  try {
     // Get basic website information
     let site_name = document.getElementById('site_name').value;
     let site_title = document.getElementById('site_title').value;
