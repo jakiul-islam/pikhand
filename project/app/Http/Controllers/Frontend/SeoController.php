@@ -56,7 +56,7 @@ class SeoController extends Controller
           );
           if($validateUser->fails()){
             return response()->json([
-              'ststus' => false,
+              'status' => false,
               'message'=> "Validation errors is",
               'errors' =>$validateUser->errors()->all(),
             ],401);
