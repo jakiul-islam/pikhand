@@ -43,9 +43,9 @@ window.pageseoinsert = function() {
         'page_seo_model'
     );
 
-  
+  let allInput = document.querySelector('.form-control');
 
-  
+  allInput.value = "";
 };
 
 
