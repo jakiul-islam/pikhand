@@ -162,42 +162,6 @@ window.siteSeoData = function (response) {
     // Get SEO table container
     let show_seodata = document.getElementById('show_seodata');
 
-    // Generate SEO settings table row
-    // show_seodata.innerHTML = `
-    //     <tr>
-    //         <td>${response.seo_settings.id}</td>
-    //         <td>${response.seo_settings.site_name}</td>
-    //         <td>${response.seo_settings.site_title}</td>
-    //         <td>${response.seo_settings.site_tagline}</td>
-    //         <td>${response.seo_settings.default_meta_title}</td>
-    //         <td>${response.seo_settings.default_meta_description}</td>
-
-    //         <td>
-    //             <img
-    //                 src="/storage/${response.seo_settings.default_og_image}"
-    //                 height="100"
-    //                 alt="Default OG Image"
-    //             >
-    //         </td>
-
-    //         <td>
-    //             <img
-    //                 src="/storage/${response.seo_settings.favicon}"
-    //                 alt="Website Favicon"
-    //             >
-    //         </td>
-
-    //         <td>${response.seo_settings.google_analytics_id}</td>
-    //         <td>${response.seo_settings.google_search_console}</td>
-    //         <td>${response.seo_settings.bing_webmaster}</td>
-    //         <td id="schema_organization"></td>
-    //     </tr>
-    // `;
-
-
-
-// Get SEO table container
-
 // Clear previous table data
 show_seodata.replaceChildren();
 
