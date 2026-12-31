@@ -13,7 +13,16 @@ use Illuminate\Validation\Rule;
 use App\Models\Admin\seo_settings;
 use App\Models\Admin\page_seo;
 class SeoController extends Controller
-{
+{   
+
+    /*
+    |--------------------------------------------------------------------------
+    | Insert site SEO
+    |--------------------------------------------------------------------------
+    | নতুন পেজের SEO তথ্য Database-এ সংরক্ষণ করবে।
+    | OG Image দেওয়া ঐচ্ছিক।
+    */
+  
     public function update_seo(request $request){
       $validateData =validator::make(
         $request->all(),
@@ -126,7 +135,7 @@ class SeoController extends Controller
     
     /*
     |--------------------------------------------------------------------------
-    | Insert Page SEO
+    | Fetch All site SEO
     |--------------------------------------------------------------------------
     | নতুন পেজের SEO তথ্য Database-এ সংরক্ষণ করবে।
     | OG Image দেওয়া ঐচ্ছিক।
@@ -142,7 +151,7 @@ class SeoController extends Controller
    
     /*
     |--------------------------------------------------------------------------
-    | Fetch All site SEO
+    | Insert Page SEO
     |--------------------------------------------------------------------------
     | নতুন পেজের SEO তথ্য Database-এ সংরক্ষণ করবে।
     | OG Image দেওয়া ঐচ্ছিক।
