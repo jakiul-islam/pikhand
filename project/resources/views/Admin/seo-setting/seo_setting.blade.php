@@ -83,7 +83,6 @@
               <th scope="col">Schema Organization JSON</th>
               <th scope="col">Default OG Image</th>
               <th scope="col">Favicon</th>
-
             </tr>
           </thead>
           <tbody class="table-group-divider" id='show_seodata'>
