@@ -68,6 +68,11 @@ window.pageSeoIndex = function() {
 
 window.pageSeoShowData = function(response) {
 
+
+ // সার্ভার থেকে আসা SEO ডেটা সংরক্ষণ
+    window.pageSeoData = response.page_seo_settings || [];
+
+  
     $('#page_show_seodata').empty();
 
     $.each(response.page_seo_settings, function(index, seo) {
