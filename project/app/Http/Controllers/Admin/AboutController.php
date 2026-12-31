@@ -13,6 +13,7 @@ use App\Models\Admin\web_logo;
 use App\Models\Admin\categories;
 use App\Models\Admin\product_subcategories;
 use App\Models\Admin\about;
+use App\Models\Admin\page_seo;
 
 class AboutController extends Controller
 {
