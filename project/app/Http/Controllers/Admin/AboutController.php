@@ -68,8 +68,9 @@ class AboutController extends Controller
     //fetch brands
     public function index(){
       $about = about::first();
+      $webseo = seo_settings::where('page_url','https://www.pikhand.com/about')->first() 
       return response()->json([
-        'ststus' => true,
+        'status' => true,
         'about'  =>$about,
       ],200);
     }
