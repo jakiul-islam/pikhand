@@ -133,194 +133,229 @@ class SeoController extends Controller
     }
     
     //page seo setting
-    
-    public function pageSEOinsert(request $request){
-      $validateUser =Validator::make(
-        $request->all(),
-          [
-            'page_url'  => 'required|string|unique:page_seo,page_url',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Insert Page SEO
+    |--------------------------------------------------------------------------
+    | নতুন পেজের SEO তথ্য Database-এ সংরক্ষণ করবে।
+    | OG Image দেওয়া ঐচ্ছিক।
+    */
+
+    public function pageSEOinsert(Request $request)
+    {
+        // Validate incoming data
+        $validator = Validator::make($request->all(), [
+            'page_url' => 'required|string|max:255|unique:page_seo,page_url',
             'page_meta_title' => 'required|string|max:255',
             'page_meta_description' => 'required|string|max:500',
             'page_meta_keywords' => 'nullable|string',
-            'page_og_image' => 'nullable', // অথবা image যদি আপলোড হয়
-            'page_canonical_url' => 'nullable|url',
-            'page_robots_meta'  => 'required|string',
-          ]
-      );
-      if($validateUser->fails()){
-        return response()->json([
-          'ststus' => false,
-          'message'=>'Validation Error Is',
-          'errors' =>$validateUser->errors()->all(),
-        ],401);
-      }else{
-        
-        $pagepath = $request->file('page_og_image')->store('seo_settings', 'public');
-        
-        $page_seo_create = page_seo::create([
-          'page_url'=>$request->page_url,
-          'meta_title'=>$request->page_meta_title,
-          'meta_description'=>$request->page_meta_description,
-          'meta_keywords'=>$request->page_meta_keywords,
-          'og_image'=>$pagepath,
-          'canonical_url' => $request->page_canonical_url,
-          'robots_meta' => $request->page_robots_meta,
+            'page_og_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
+            'page_canonical_url' => 'nullable|url|max:255',
+            'page_robots_meta' => [
+                'required',
+                Rule::in([
+                    'index, follow',
+                    'noindex, follow',
+                    'index, nofollow',
+                    'noindex, nofollow',
+                ]),
+            ],
         ]);
+
+        // Return validation errors
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Validation error',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        // Upload OG image if provided
+        $imagePath = null;
+
+        if ($request->hasFile('page_og_image')) {
+            $imagePath = $request->file('page_og_image')
+                ->store('seo_settings', 'public');
+        }
+
+        // Insert SEO information
+        $pageSeo = page_seo::create([
+            'page_url' => $request->page_url,
+            'meta_title' => $request->page_meta_title,
+            'meta_description' => $request->page_meta_description,
+            'meta_keywords' => $request->page_meta_keywords,
+            'og_image' => $imagePath,
+            'canonical_url' => $request->page_canonical_url,
+            'robots_meta' => $request->page_robots_meta,
+        ]);
+
         return response()->json([
-          'ststus' => true,
-          'message'=>'Page seo create Successfull',
-          'page_seo_create' =>$page_seo_create,
-        ],200);
-      }
+            'status' => true,
+            'message' => 'Page SEO created successfully',
+            'page_seo' => $pageSeo,
+        ], 201);
     }
-    
-     //page fetch category
-    public function page_fetch_seo(){
-      $page_seo_settings = page_seo::get();
-      return response()->json([
-            'ststus' => false,
-            'page_seo_settings' => $page_seo_settings,
-          ]);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Fetch All Page SEO
+    |--------------------------------------------------------------------------
+    | সব Page SEO record নিয়ে আসবে।
+    */
+
+    public function page_fetch_seo()
+    {
+        $pageSeoSettings = page_seo::latest('id')->get();
+
+        return response()->json([
+            'status' => true,
+            'page_seo_settings' => $pageSeoSettings,
+        ], 200);
     }
-    
-    //page seo setting 
-    
-    public function editpageSEOinsert(request $request){
-      $validateUser =Validator::make(
-        $request->all(),
-          [
-            'id'                    => 'required',
-            'page_url'              => 'required|string',
-            'page_meta_title'       => 'required|string|max:255',
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Update Page SEO
+    |--------------------------------------------------------------------------
+    | Image পরিবর্তন করলে নতুন Image upload হবে।
+    | Image পরিবর্তন না করলে পুরোনো Image থাকবে।
+    */
+
+    public function editpageSEOinsert(Request $request)
+    {
+        // Find existing SEO record
+        $pageSeo = page_seo::find($request->id);
+
+        if (!$pageSeo) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Page SEO record not found',
+            ], 404);
+        }
+
+        // Validate update information
+        $validator = Validator::make($request->all(), [
+            'id' => 'required|integer',
+            'page_url' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('page_seo', 'page_url')->ignore($pageSeo->id),
+            ],
+            'page_meta_title' => 'required|string|max:255',
             'page_meta_description' => 'required|string|max:500',
-            'page_meta_keywords'    => 'nullable|string',
-            'page_canonical_url'    => 'nullable|url',
-            'page_robots_meta'      => 'required|string',
-          ]
-      );
-      if($validateUser->fails()){
-        return response()->json([
-          'ststus' => false,
-          'message'=>'Validation Error Is',
-          'errors' =>$validateUser->errors()->all(),
-        ],401);
-      }else{
-        if(!empty($request->edit_page_og_image)){
-          $validateUser =Validator::make(
-            $request->all(),
-            [
-              'edit_page_og_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:10250',
-            ]
-          );
-          if($validateUser->fails()){
+            'page_meta_keywords' => 'nullable|string',
+            'edit_page_og_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
+            'page_canonical_url' => 'nullable|url|max:255',
+            'page_robots_meta' => [
+                'required',
+                Rule::in([
+                    'index, follow',
+                    'noindex, follow',
+                    'index, nofollow',
+                    'noindex, nofollow',
+                ]),
+            ],
+        ]);
+
+        if ($validator->fails()) {
             return response()->json([
-              'ststus' => false,
-              'message'=> "Validation errors is",
-              'errors' =>$validateUser->errors()->all(),
-            ],401);
-          }else{
-            $page_seo_path = $request->file('edit_page_og_image')->store('seo_settings', 'public');
-            $editeseo_settings = DB::table('page_seo')->where('id',$request->id)->first();
-            $editeimagePath = storage_path('app/seo_settings/' . $editeseo_settings->og_image);
-            $editeimagePathpub = public_path('seo_settings/' . $editeseo_settings->og_image);
-            File::delete($editeimagePath);
-            File::delete($editeimagePathpub);
-          }
-        }else {
-          $validateUser =Validator::make(
-            $request->all(),
-            [
-              'old_page_og_image' => 'required',
-            ]
-          );
-          if($validateUser->fails()){
-            return response()->json([
-              'ststus' => false,
-              'message'=> "Validation errors is",
-              'errors' =>$validateUser->errors()->all(),
-            ],401);
-          }else{
-            $page_seo_path = $request->input('old_page_og_image');
-          }
+                'status' => false,
+                'message' => 'Validation error',
+                'errors' => $validator->errors(),
+            ], 422);
         }
-        if(empty($page_seo_path)){
-          return response()->json([
-            'ststus' => false,
-            'message'=> "pless give me veleate img",
-          ],401);
-        }else{
-          if($validateUser->fails()){
-            return response()->json([
-              'ststus' => false,
-              'message'=> "Validation errors is",
-              'errors' =>$validateUser->errors()->all(),
-            ],401);
-          }else{
-          
-            $user = page_seo::where('id',$request->id)->update([
-              'page_url'=>$request->page_url,
-              'meta_title'=>$request->page_meta_title,
-              'meta_description'=>$request->page_meta_description,
-              'meta_keywords'=>$request->page_meta_keywords,
-              'og_image'=>$page_seo_path,
-              'canonical_url' => $request->page_canonical_url,
-              'robots_meta' => $request->page_robots_meta,
-              'created_at'   => now(),
-            ]);
-            
-            return response()->json([
-              'ststus' => true,
-              'message'=>'insert img Successfull',
-              'user' =>$user,
-            ],200);
-          }
+
+        // Keep the existing image by default
+        $imagePath = $pageSeo->og_image;
+
+        // Upload new image if user selects one
+        if ($request->hasFile('edit_page_og_image')) {
+
+            $imagePath = $request->file('edit_page_og_image')
+                ->store('seo_settings', 'public');
+
         }
-      }
-    }
-   
-   //delete page seo 
-   
-    public function deletepageSEO(request $request){
-      $validateUser =Validator::make(
-        $request->all(),
-          [
-            'deleteid'  => 'required',
-          ]
-      );
-      if($validateUser->fails()){
+
+        // Update database information
+        $pageSeo->update([
+            'page_url' => $request->page_url,
+            'meta_title' => $request->page_meta_title,
+            'meta_description' => $request->page_meta_description,
+            'meta_keywords' => $request->page_meta_keywords,
+            'og_image' => $imagePath,
+            'canonical_url' => $request->page_canonical_url,
+            'robots_meta' => $request->page_robots_meta,
+        ]);
+
+        // Delete old image only after successful database update
+        if (
+            $request->hasFile('edit_page_og_image') &&
+            !empty($pageSeo->getOriginal('og_image'))
+        ) {
+            Storage::disk('public')->delete(
+                $pageSeo->getOriginal('og_image')
+            );
+        }
+
         return response()->json([
-          'ststus' => false,
-          'message'=> "Validation errors is",
-          'errors' =>$validateUser->errors()->all(),
-        ],401);
-      }else{
-        
-        
-          $editeseo_settings = DB::table('page_seo')->where('id',$request->deleteid)->first();
-          $editeimagePath = storage_path('app/seo_settings/' . $editeseo_settings->og_image);
-          $editeimagePathpub = public_path('seo_settings/' . $editeseo_settings->og_image);
-          File::delete($editeimagePath);
-          File::delete($editeimagePathpub);
-        
-        
-        
-        $user =  page_seo::where('id',$request->deleteid)->delete();
-        
-          return response()->json([
-            'ststus' => true,
-            'message'=>'insert img Successfull',
-            'user' =>$user,
-          ],200);
-          
-        return response()->json([
-          'ststus' => false,
-          'message'=>'category edite is not Successfull',
-          'errors' =>$validateUser->errors()->all(),
-        ],401);
-        
-      }
+            'status' => true,
+            'message' => 'Page SEO updated successfully',
+            'page_seo' => $pageSeo->fresh(),
+        ], 200);
     }
-   
-   
-   
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Delete Page SEO
+    |--------------------------------------------------------------------------
+    | Database record এবং সংশ্লিষ্ট OG Image delete করবে।
+    */
+
+    public function deletepageSEO(Request $request)
+    {
+        // Validate ID
+        $validator = Validator::make($request->all(), [
+            'deleteid' => 'required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Validation error',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        // Find SEO record
+        $pageSeo = page_seo::find($request->deleteid);
+
+        if (!$pageSeo) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Page SEO record not found',
+            ], 404);
+        }
+
+        // Delete database record
+        $imagePath = $pageSeo->og_image;
+
+        $pageSeo->delete();
+
+        // Delete associated image if exists
+        if (!empty($imagePath)) {
+            Storage::disk('public')->delete($imagePath);
+        }
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Page SEO deleted successfully',
+        ], 200);
+    }
 }
+
