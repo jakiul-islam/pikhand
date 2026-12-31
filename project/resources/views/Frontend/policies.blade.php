@@ -15,18 +15,6 @@
   <meta property="og:url" content="{{ $webseo->canonical_url }}">
   <meta property="og:image" content="{{ asset('storage/' . $webseo->og_image) }}">
 
-  <title>{{ $webseo->meta_title }}</title>
-
-  <meta name="description" content="{{ $webseo->meta_description }}">
-  <meta name="keywords" content="{{ $webseo->meta_keywords }}">
-  <link rel="canonical" href="{{ $webseo->canonical_url }}">
-  <meta name="robots" content="{{ $webseo->robots_meta }}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ $webseo->meta_title }}">
-  <meta property="og:description" content="{{ $webseo->meta_description }}">
-  <meta property="og:url" content="{{ $webseo->canonical_url }}">
-  <meta property="og:image" content="{{ asset('storage/' . $webseo->og_image) }}">
-
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
