@@ -43,9 +43,11 @@ window.pageseoinsert = function() {
         'page_seo_model'
     );
 
-  let allInput = document.querySelector('.form-control');
-
-  allInput.value = "";
+  document.querySelectorAll('#page_seo_model .form-control')
+    .forEach(input => {
+        input.value = '';
+    });
+  
 };
 
 
