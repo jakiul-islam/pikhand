@@ -5,7 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}">
- 
+
+  <title>{{ $webseo->meta_title }}</title>
+
+  <meta name="description" content="{{ $webseo->meta_description }}">
+  <meta name="keywords" content="{{ $webseo->meta_keywords }}">
+  <link rel="canonical" href="{{ $webseo->canonical_url }}">
+  <meta name="robots" content="{{ $webseo->robots_meta }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ $webseo->meta_title }}">
+  <meta property="og:description" content="{{ $webseo->meta_description }}">
+  <meta property="og:url" content="{{ $webseo->canonical_url }}">
+  <meta property="og:image" content="{{ asset('storage/' . $webseo->og_image) }}">
+
+
+
+    
     @php
       $page = request()->get('page', 1);
     @endphp
