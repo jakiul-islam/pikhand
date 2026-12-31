@@ -259,19 +259,6 @@ tr.appendChild(faviconTd);
 // Append completed row to table
 show_seodata.appendChild(tr);
 
-
-
-
-
-
-
-  
-    // Display organization schema as plain text
-   // let schema_organization_element = document.getElementById('schema_organization');
-
-   // schema_organization_element.textContent =
-    //    response.seo_settings.schema_organization;
-
 };
 
 
