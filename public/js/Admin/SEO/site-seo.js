@@ -84,7 +84,7 @@
                   <td>${response.seo_settings.site_tagline}</td>
                   <td>${response.seo_settings.default_meta_title}</td>
                   <td>${response.seo_settings.default_meta_description}</td>
-                  <td><img src='/storage/${response.seo_settings.default_og_image}'></td>
+                  <td><img src='/storage/${response.seo_settings.default_og_image}' height='100'></td>
                   <td><img src='/storage/${response.seo_settings.favicon}'></td>
                   <td>${response.seo_settings.google_analytics_id}</td>
                   <td>${response.seo_settings.bing_webmaster}</td>
