@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
-
+use Illuminate\Validation\Rule;
 
 use App\Models\Admin\seo_settings;
 use App\Models\Admin\page_seo;
