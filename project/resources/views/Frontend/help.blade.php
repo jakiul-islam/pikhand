@@ -6,10 +6,10 @@
  
   <title>{{ $webseo->meta_title }}</title>
 
-  <meta name="description" content="{{ $webseo->feedback_meta_description }}">
-  <meta name="keywords" content="{{ $webseo->feedback_meta_keywords }}">
-  <link rel="canonical" href="{{ $webseo->feedback_canonical_url }}">
-  <meta name="robots" content="{{ $webseo->feedback_robots_meta }}">
+  <meta name="description" content="{{ $webseo->meta_description }}">
+  <meta name="keywords" content="{{ $webseo->meta_keywords }}">
+  <link rel="canonical" href="{{ $webseo->canonical_url }}">
+  <meta name="robots" content="{{ $webseo->robots_meta }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ $webseo->feedback_meta_title }}">
   <meta property="og:description" content="{{ $webseo->feedback_meta_description }}">
