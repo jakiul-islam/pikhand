@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
 
 use App\Models\Admin\policie;
+use App\Models\Admin\page_seo;
 
 class PoliciesController extends Controller
 {
