@@ -163,37 +163,110 @@ window.siteSeoData = function (response) {
     let show_seodata = document.getElementById('show_seodata');
 
     // Generate SEO settings table row
-    show_seodata.innerHTML = `
-        <tr>
-            <td>${response.seo_settings.id}</td>
-            <td>${response.seo_settings.site_name}</td>
-            <td>${response.seo_settings.site_title}</td>
-            <td>${response.seo_settings.site_tagline}</td>
-            <td>${response.seo_settings.default_meta_title}</td>
-            <td>${response.seo_settings.default_meta_description}</td>
+    // show_seodata.innerHTML = `
+    //     <tr>
+    //         <td>${response.seo_settings.id}</td>
+    //         <td>${response.seo_settings.site_name}</td>
+    //         <td>${response.seo_settings.site_title}</td>
+    //         <td>${response.seo_settings.site_tagline}</td>
+    //         <td>${response.seo_settings.default_meta_title}</td>
+    //         <td>${response.seo_settings.default_meta_description}</td>
 
-            <td>
-                <img
-                    src="/storage/${response.seo_settings.default_og_image}"
-                    height="100"
-                    alt="Default OG Image"
-                >
-            </td>
+    //         <td>
+    //             <img
+    //                 src="/storage/${response.seo_settings.default_og_image}"
+    //                 height="100"
+    //                 alt="Default OG Image"
+    //             >
+    //         </td>
 
-            <td>
-                <img
-                    src="/storage/${response.seo_settings.favicon}"
-                    alt="Website Favicon"
-                >
-            </td>
+    //         <td>
+    //             <img
+    //                 src="/storage/${response.seo_settings.favicon}"
+    //                 alt="Website Favicon"
+    //             >
+    //         </td>
 
-            <td>${response.seo_settings.google_analytics_id}</td>
-            <td>${response.seo_settings.google_search_console}</td>
-            <td>${response.seo_settings.bing_webmaster}</td>
-            <td id="schema_organization"></td>
-        </tr>
-    `;
+    //         <td>${response.seo_settings.google_analytics_id}</td>
+    //         <td>${response.seo_settings.google_search_console}</td>
+    //         <td>${response.seo_settings.bing_webmaster}</td>
+    //         <td id="schema_organization"></td>
+    //     </tr>
+    // `;
 
+
+
+// Get SEO table container
+let show_seodata = document.getElementById('show_seodata');
+
+// Clear previous table data
+show_seodata.replaceChildren();
+
+// Create table row
+let tr = document.createElement('tr');
+
+// Define table data
+let seoData = [
+    response.seo_settings.id,
+    response.seo_settings.site_name,
+    response.seo_settings.site_title,
+    response.seo_settings.site_tagline,
+    response.seo_settings.default_meta_title,
+    response.seo_settings.default_meta_description,
+    response.seo_settings.google_analytics_id,
+    response.seo_settings.google_search_console,
+    response.seo_settings.bing_webmaster,
+    response.seo_settings.schema_organization
+];
+
+// Create table cells using textContent
+seoData.forEach(value => {
+
+    let td = document.createElement('td');
+
+    td.textContent = value ?? '';
+
+    tr.appendChild(td);
+
+});
+
+// Create OG image cell
+let ogImageTd = document.createElement('td');
+let ogImage = document.createElement('img');
+
+ogImage.src = response.seo_settings.default_og_image
+    ? `/storage/${response.seo_settings.default_og_image}`
+    : '';
+
+ogImage.height = 100;
+ogImage.alt = 'Default OG Image';
+
+ogImageTd.appendChild(ogImage);
+tr.appendChild(ogImageTd);
+
+// Create favicon cell
+let faviconTd = document.createElement('td');
+let faviconImage = document.createElement('img');
+
+faviconImage.src = response.seo_settings.favicon
+    ? `/storage/${response.seo_settings.favicon}`
+    : '';
+
+faviconImage.alt = 'Website Favicon';
+
+faviconTd.appendChild(faviconImage);
+tr.appendChild(faviconTd);
+
+// Append completed row to table
+show_seodata.appendChild(tr);
+
+
+
+
+
+
+
+  
     // Display organization schema as plain text
     let schema_organization_element = document.getElementById('schema_organization');
 
