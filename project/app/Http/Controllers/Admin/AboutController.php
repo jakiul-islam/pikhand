@@ -72,6 +72,7 @@ class AboutController extends Controller
       return response()->json([
         'status' => true,
         'about'  =>$about,
+         'webseo' => $webseo,            
       ],200);
     }
     
