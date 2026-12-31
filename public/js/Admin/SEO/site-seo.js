@@ -197,7 +197,6 @@ window.siteSeoData = function (response) {
 
 
 // Get SEO table container
-let show_seodata = document.getElementById('show_seodata');
 
 // Clear previous table data
 show_seodata.replaceChildren();
