@@ -83,6 +83,19 @@ async function updateseo() {
         'Save SEO',
         'site_seo_model'
     );
+
+   } catch (error) {
+
+        // Handle favicon compression errors
+        console.error('SEO Update Error:', error);
+
+        alert('Favicon compression failed: ' + error.message);
+
+    }
+
+
+  
+  
 }
 
 
