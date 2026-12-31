@@ -123,7 +123,15 @@ class SeoController extends Controller
             ],200);
       }
     }
-    //fetch category
+    
+    /*
+    |--------------------------------------------------------------------------
+    | Insert Page SEO
+    |--------------------------------------------------------------------------
+    | নতুন পেজের SEO তথ্য Database-এ সংরক্ষণ করবে।
+    | OG Image দেওয়া ঐচ্ছিক।
+    */
+  
     public function fetch_seo(){
       $seo_settings = seo_settings::first();
       return response()->json([
@@ -131,12 +139,10 @@ class SeoController extends Controller
             'seo_settings' => $seo_settings,
           ]);
     }
-    
-    //page seo setting
-
+   
     /*
     |--------------------------------------------------------------------------
-    | Insert Page SEO
+    | Fetch All site SEO
     |--------------------------------------------------------------------------
     | নতুন পেজের SEO তথ্য Database-এ সংরক্ষণ করবে।
     | OG Image দেওয়া ঐচ্ছিক।
