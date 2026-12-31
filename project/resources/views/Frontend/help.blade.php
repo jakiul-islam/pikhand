@@ -14,8 +14,8 @@
 <body>
   <a href="/" class="nav-link"><i class="bi bi-arrow-left"
   style="font-size:25px;"></i></a>
-    <img align='center' src="/storage/{{$webInfo->logo}}" alt="Picklet
-           Logo" class='logo' >
+    <img align='center' src="/storage/{{$webInfo->logo}}" alt="pikhand
+           Logo" height="100" class='logo' >
  
  
  {!! $Help->page !!}
