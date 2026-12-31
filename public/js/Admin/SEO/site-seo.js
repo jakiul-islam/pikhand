@@ -70,7 +70,7 @@
               $('#google_analytics_id').val(response.seo_settings.google_analytics_id);
               $('#google_search_console').val(response.seo_settings.google_search_console);
               $('#bing_webmaster').val(response.seo_settings.bing_webmaster);
-              $('#schema_organization').val(response.seo_settings.schema_organization);
+              $('#schema_organization_input').val(response.seo_settings.schema_organization);
               
               $('previewImage').src = `/storage/${response.seo_settings.default_og_image}`;
               
