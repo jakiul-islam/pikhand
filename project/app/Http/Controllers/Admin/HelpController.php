@@ -56,7 +56,8 @@ class HelpController extends Controller
     
     public function Help(){
       $Help = help::first();
-      
+      $webseo = seo_settings::where()->first() 
+        
       return view('Frontend.help', [
         'Help' => $Help,
       ]);
