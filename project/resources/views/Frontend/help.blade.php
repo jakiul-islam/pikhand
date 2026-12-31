@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  
-  <title>{{ $webseo->feedback_meta_title }}</title>
+  <title>{{ $webseo->meta_title }}</title>
 
   <meta name="description" content="{{ $webseo->feedback_meta_description }}">
   <meta name="keywords" content="{{ $webseo->feedback_meta_keywords }}">
