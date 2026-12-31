@@ -174,7 +174,6 @@
       } 
       pageSeoIndex();
       
-      
       // edite page seo setting
       
       function editpageseo( id ){
