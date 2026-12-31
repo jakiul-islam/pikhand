@@ -63,9 +63,7 @@ class SeoController extends Controller
           }else{
             $path = $request->file('default_og_image')->store('seo_settings', 'public');
             $editeseo_settings = seo_settings::first();
-            $editeimagePath = storage_path('app/seo_settings/' . $editeseo_settings->default_og_image);
             $editeimagePathpub = public_path('seo_settings/' . $editeseo_settings->default_og_image);
-            File::delete($editeimagePath);
             File::delete($editeimagePathpub);
             
             $seo_update_img = seo_settings::update([
