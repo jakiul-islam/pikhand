@@ -58,8 +58,10 @@ class PoliciesController extends Controller
     
     public function Policies(){
       $Policies = policie::first();
+            $webseo = seo_settings::where('page_url','https://www.pikhand.com/policies')->first() 
       return view('Frontend.policies', [
         'Policies' => $Policies,
+         'webseo' => $webseo,
       ]);
     }
     
