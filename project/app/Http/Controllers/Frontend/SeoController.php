@@ -66,7 +66,7 @@ class SeoController extends Controller
             $editeimagePathpub = public_path('seo_settings/' . $editeseo_settings->default_og_image);
             File::delete($editeimagePathpub);
             
-            $seo_update_img = $editeseo_settings::update([
+            $seo_update_img = $editeseo_settings->update([
               'default_og_image'=>$path,
             ]);
             
