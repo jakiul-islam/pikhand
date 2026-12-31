@@ -57,7 +57,7 @@ class HelpController extends Controller
     public function Help(){
       $Help = help::first();
       
-      return view('Frontend.Help', [
+      return view('Frontend.help', [
         'Help' => $Help,
       ]);
     }
