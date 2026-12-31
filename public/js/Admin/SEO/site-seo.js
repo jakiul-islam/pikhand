@@ -175,7 +175,7 @@ window.siteSeoData = function (response) {
             </td>
 
             <td>${response.seo_settings.google_analytics_id}</td>
-            <td>${response.seo_settings.bing_webmaster}</td>
+            <td>${response.seo_settings.google_search_console}</td>
             <td>${response.seo_settings.bing_webmaster}</td>
             <td id="schema_organization"></td>
         </tr>
