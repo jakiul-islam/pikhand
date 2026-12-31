@@ -11,10 +11,10 @@
   <link rel="canonical" href="{{ $webseo->canonical_url }}">
   <meta name="robots" content="{{ $webseo->robots_meta }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ $webseo->feedback_meta_title }}">
-  <meta property="og:description" content="{{ $webseo->feedback_meta_description }}">
-  <meta property="og:url" content="{{ $webseo->feedback_canonical_url }}">
-  <meta property="og:image" content="{{ asset('storage/' . $webseo->feedback_og_image) }}">
+  <meta property="og:title" content="{{ $webseo->meta_title }}">
+  <meta property="og:description" content="{{ $webseo->meta_description }}">
+  <meta property="og:url" content="{{ $webseo->canonical_url }}">
+  <meta property="og:image" content="{{ asset('storage/' . $webseo->og_image) }}">
 
 
   
