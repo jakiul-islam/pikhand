@@ -114,10 +114,27 @@ Route::middleware([CheckAdmin::class])->group(function () {
   Route::get('/admin/Vouchers/', function () {return view('Admin.voucher'); })->name('admin.Voucher');
   Route::get('/admin/Help/', function () {return view('Admin.Help'); })->name('admin.Help');
   Route::get('/admin/Policies/', function () {return view('Admin.policies'); })->name('admin.Policies');
-  Route::get('/admin/About/', function () {return view('Admin.about'); })->name('admin.About');
+ 
   Route::get('/admin/message/', function () {return view('Admin.Message'); })->name('admin.Message');
 
+  //about 
 
+
+Route::prefix('admin')->name('admin.')->group(function () {
+
+    Route::get('/about', [AboutController::class, 'index'])
+        ->name('about.index');
+
+    Route::get('/about/show', [AboutController::class, 'show'])
+        ->name('about.show');
+
+    Route::post('/about/update', [AboutController::class, 'update'])
+        ->name('about.update');
+
+});
+
+
+  
   //dashboard
 
   //admin list
