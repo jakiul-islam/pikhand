@@ -12,7 +12,9 @@ class AboutController extends Controller
     {
         $about = about_page::where('status', 1)
             ->first();
-
+         $Categoryall = categories::get();
+        $subcategoryall = product_subcategories::get();
+ 
 
       
         if (!$about) {
@@ -20,7 +22,10 @@ class AboutController extends Controller
         }
 
         return view('Frontend.about', [
-                    'about'
+            'about'=> $about,
+            'Categoryall' => $Categoryall,
+            'subcategoryall' =>  $subcategoryall,
+   
             ]);
     }
 }
