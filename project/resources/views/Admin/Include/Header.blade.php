@@ -83,7 +83,7 @@
           <li class="nav-item"><a class="nav-link" href="/admin/Help/">Help Management</a></li>
           <li class="nav-item"><a class="nav-link" href="/admin/message/">Message Management</a></li>
           <li class="nav-item"><a class="nav-link" href="/admin/Policies/">Policy Management</a></li>
-          <li class="nav-item"><a class="nav-link" href="/admin/About/">About Management</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/about/">About Management</a></li>
           <li class="nav-item"><a class="nav-link" href="/admin/reports/">Reports</a></li>
           <li class="nav-item"><a class="nav-link" href="/admin/analytics/">Analytics</a></li>
           <li class="nav-item"><a class="nav-link" href="/admin/faq/">FAQ Management</a></li>
