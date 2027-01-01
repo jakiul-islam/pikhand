@@ -53,7 +53,6 @@ use App\Http\Controllers\Admin\AccessController;
 use App\Http\Controllers\Admin\NotiseController;
 use App\Http\Controllers\Admin\MediaLinksController;
 use App\Http\Controllers\Admin\MessageController;
-use App\Http\Controllers\Admin\AboutController;
 
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\facebookController;
