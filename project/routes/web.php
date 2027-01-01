@@ -119,18 +119,17 @@ Route::middleware([CheckAdmin::class])->group(function () {
   //about 
 
 
-Route::prefix('/admin')->name('admin.')->group(function () {
 
-    Route::get('/about', [AboutController::class, 'index'])
+    Route::get('/admin/about', [AboutController::class, 'index'])
         ->name('admin.about');
 
-    Route::get('/about/show', [AboutController::class, 'show'])
-        ->name('about.show');
+    Route::get('/admin/about/show', [AboutController::class, 'show'])
+        ->name('admin.about.show');
 
-    Route::post('/about/update', [AboutController::class, 'update'])
-        ->name('about.update');
+    Route::post('/admin/about/update', [AboutController::class, 'update'])
+        ->name('admin.about.update');
 
-});
+
 
 
   
