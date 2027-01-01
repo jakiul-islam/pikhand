@@ -69,7 +69,7 @@ class AboutController extends Controller
             ], 422);
         }
 
-        $about = DB::table('about_pages')->first();
+        $about = about_page::first();
 
         $data = $request->only([
             'title',
