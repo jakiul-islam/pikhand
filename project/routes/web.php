@@ -20,7 +20,7 @@ use App\Http\Controllers\Frontend\LoginController;
 use App\Http\Controllers\Frontend\fogotPasswordController;
 use App\Http\Controllers\Frontend\notificationController;
 use App\Http\Controllers\Frontend\messageController as userMessageController;
-
+use App\Http\Controllers\Frontend\AboutController as FrontendAboutController;
 
 
 
