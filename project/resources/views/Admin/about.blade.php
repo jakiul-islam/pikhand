@@ -56,29 +56,218 @@
   </div>
    <!-- all model site -->
    <!-- Modal -->
-        <div class="modal fade" id="name" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-          <div class="modal-dialog">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h1 class="modal-title fs-5" id="exampleModalLabel">Insert about</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div class="modal-body">
-                <div class="input-group">
-                  <span class="input-group-text"
-                  id="addon-wrapping">Create about page</span><br>
-                  <textarea id="Aboutdescription" class="description"></textarea>
-                </div>
-                <br>
+      <div class="container-fluid">
 
-                <div class="modal-footer">
-                <button type="button" id="insertclose" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="submit" id="InsertAbout" name="InsertAbout"
-                class="btn btn-primary">Insert about</button>
-              </div>
-            </div>
-          </div>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h4>About Page Management</h4>
+            <p class="text-muted">
+                Manage your website about page content.
+            </p>
         </div>
+
+        <button type="button"
+            class="btn btn-primary"
+            id="aboutUpdateBtn">
+            <i class="bi bi-save"></i>
+            Save Changes
+        </button>
+
+    </div>
+
+    <form id="aboutForm">
+
+        @csrf
+
+        <!-- General Information -->
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">General Information</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <label>About Title</label>
+
+                    <input type="text"
+                        name="title"
+                        class="form-control"
+                        value="{{ $about->title ?? '' }}">
+                </div>
+
+                <div class="mb-3">
+                    <label>Subtitle</label>
+
+                    <input type="text"
+                        name="subtitle"
+                        class="form-control"
+                        value="{{ $about->subtitle ?? '' }}">
+                </div>
+
+                <div class="mb-3">
+                    <label>Description</label>
+
+                    <textarea name="description"
+                        class="form-control"
+                        rows="5">{{ $about->description ?? '' }}</textarea>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Hero Image -->
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">Hero Section</h5>
+            </div>
+
+            <div class="card-body">
+
+                <label>Hero Image</label>
+
+                <input type="file"
+                    name="hero_image"
+                    class="form-control"
+                    accept="image/*">
+
+                @if(!empty($about?->hero_image))
+                    <img
+                        src="{{ asset('storage/'.$about->hero_image) }}"
+                        width="180"
+                        class="mt-3 rounded">
+                @endif
+
+            </div>
+
+        </div>
+
+
+        <!-- Our Story -->
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">Our Story</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <label>Story Title</label>
+
+                    <input type="text"
+                        name="story_title"
+                        class="form-control"
+                        value="{{ $about->story_title ?? '' }}">
+                </div>
+
+                <div class="mb-3">
+                    <label>Story Description</label>
+
+                    <textarea name="story_description"
+                        class="form-control"
+                        rows="6">{{ $about->story_description ?? '' }}</textarea>
+                </div>
+
+                <label>Story Image</label>
+
+                <input type="file"
+                    name="story_image"
+                    class="form-control"
+                    accept="image/*">
+
+                @if(!empty($about?->story_image))
+                    <img
+                        src="{{ asset('storage/'.$about->story_image) }}"
+                        width="180"
+                        class="mt-3 rounded">
+                @endif
+
+            </div>
+
+        </div>
+
+
+        <!-- Mission -->
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">Our Mission</h5>
+            </div>
+
+            <div class="card-body">
+
+                <input type="text"
+                    name="mission_title"
+                    class="form-control mb-3"
+                    placeholder="Mission Title"
+                    value="{{ $about->mission_title ?? '' }}">
+
+                <textarea name="mission_description"
+                    class="form-control"
+                    rows="4">{{ $about->mission_description ?? '' }}</textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- Vision -->
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">Our Vision</h5>
+            </div>
+
+            <div class="card-body">
+
+                <input type="text"
+                    name="vision_title"
+                    class="form-control mb-3"
+                    placeholder="Vision Title"
+                    value="{{ $about->vision_title ?? '' }}">
+
+                <textarea name="vision_description"
+                    class="form-control"
+                    rows="4">{{ $about->vision_description ?? '' }}</textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- Status -->
+
+        <div class="card mb-4">
+
+            <div class="card-body">
+
+                <label>
+                    <input type="checkbox"
+                        name="status"
+                        value="1"
+                        {{ ($about?->status ?? true) ? 'checked' : '' }}>
+
+                    Publish About Page
+                </label>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     
