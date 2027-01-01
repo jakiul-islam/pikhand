@@ -1,131 +1,87 @@
+.about-hero {
+    background: #102c25;
+    color: #fff;
+    padding: 75px 0;
+    text-align: center;
+}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Poppins", sans-serif;
-    }
+.about-hero-content {
+    max-width: 900px;
+    margin: auto;
+}
 
-    body {
-      background: #f5f6fa;
-      color: #333;
-      line-height: 1.6;
-    }
+.about-label {
+    display: inline-block;
+    color: #a7e8c3;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
 
-    .about-section {
-      max-width: 1100px;
-      margin: 60px auto;
-      padding: 20px;
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    }
+.about-hero h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
 
-    .about-section h1 {
-      text-align: center;
-      color: #2c3e50;
-      font-size: 2.5em;
-      margin-bottom: 20px;
-    }
+.about-hero p {
+    color: #d1e5db;
+    font-size: 17px;
+}
 
-    .about-section p {
-      margin-bottom: 15px;
-      font-size: 1.1em;
-    }
+.about-hero-image {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-top: 35px;
+}
 
-    .values {
-      margin-top: 30px;
-    }
-    
- 
- 
- 
- 
-    
-    
+.about-intro {
+    padding: 70px 0;
+    text-align: center;
+}
 
-    .values h2 {
-      color: #2c3e50;
-      margin-bottom: 15px;
-    }
+.about-intro h2,
+.about-story h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
 
-    .values ul {
-      list-style: none;
-    }
+.about-intro p,
+.about-story p {
+    color: #666;
+    line-height: 1.9;
+}
 
-    .values li {
-      background: #3498db;
-      color: white;
-      padding: 10px 15px;
-      border-radius: 10px;
-      margin: 5px 0;
-      width: fit-content;
-    }
+.about-story {
+    padding: 65px 0;
+    background: #f8faf9;
+}
 
-    .team {
-      margin-top: 40px;
-      text-align: center;
-    }
+.about-mission {
+    padding: 70px 0;
+}
 
-    .team h2 {
-      color: #2c3e50;
-      margin-bottom: 20px;
-    }
+.about-box {
+    height: 100%;
+    padding: 35px;
+    background: #f5f8f6;
+    border-radius: 16px;
+}
 
-    .team-members {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
+.about-box i {
+    font-size: 35px;
+    color: #198754;
+}
 
-    .member {
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-      width: 200px;
-      padding: 15px;
-    }
+.about-box h3 {
+    margin: 20px 0 12px;
+    font-weight: 700;
+}
 
-    .member img {
-      width: 100%;
-      height: 180px;
-      border-radius: 10px;
-      object-fit: cover;
-    }
-
-    .member h3 {
-      margin: 10px 0 5px;
-      color: #34495e;
-    }
-
-    .member p {
-      font-size: 0.9em;
-      color: #777;
-    }
-
-    .cta {
-      text-align: center;
-      margin-top: 40px;
-    }
-
-    .cta a {
-      text-decoration: none;
-      background: #27ae60;
-      color: white;
-      padding: 12px 25px;
-      border-radius: 10px;
-      transition: 0.3s;
-    }
-
-    .cta a:hover {
-      background: #2ecc71;
-    }
-    .weblogo{
-      margin: auto;
-      height: 100px;
-      width: 150px;
-      display: flex;
-      margin-top: -21px;
-    }
+.about-box p {
+    color: #666;
+    line-height: 1.8;
+}
