@@ -125,8 +125,7 @@ class AboutController extends Controller
 
         if ($about) {
 
-            DB::table('about_pages')
-                ->where('id', $about->id)
+           about_page::where('id', $about->id)
                 ->update(array_merge($data, [
                     'updated_at' => now()
                 ]));
