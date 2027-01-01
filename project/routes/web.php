@@ -380,7 +380,7 @@ Route::get('/search',[SearchController::class,'send_search_input'])->name('searc
 Route::get('/help', [HelpController::class, 'help']);
 Route::get('/policies', [PoliciesController::class, 'policies']);
 //HelpController show
-Route::get('/about', [AboutController::class, 'index'])
+Route::get('/about', [FrontendAboutController::class, 'index'])
     ->name('about');
 Route::get('/Market-look', [ProductPaginateController::class, 'MarketLook']);
 Route::get('/ALL-PRODUCTS', [ProductPaginateController::class, 'All_product']);
