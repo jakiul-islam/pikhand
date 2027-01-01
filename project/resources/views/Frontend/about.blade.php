@@ -37,43 +37,8 @@
 
   <section class="about-section">
     <img src="/storage/{{$webInfo->logo}}" alt="Picklet Logo" class='weblogo'>
-    {!!$about->page!!}
-    
-    <!--
-    <p>Welcome to <strong>YourShop</strong> — your trusted online store for quality products at the best prices. Founded in 2021, we started our journey with a mission to make online shopping simple, reliable, and enjoyable for everyone.</p>
-    
-    <p>Our goal is to bring you premium-quality items from trusted brands, ensuring fast delivery and top-notch customer support. We believe in honesty, transparency, and building long-term relationships with our customers.</p>
-
-    <div class="values">
-      <h2>Our Core Values</h2>
-      <ul>
-        <li>Customer Satisfaction</li>
-        <li>Honesty & Integrity</li>
-        <li>Quality Assurance</li>
-        <li>Fast Delivery</li>
-      </ul>
-    </div>
-
-    <div class="team">
-      <h2>Meet Our Team</h2>
-      <div class="team-members">
-        <div class="member">
-          <img src="https://via.placeholder.com/200x180" alt="Founder">
-          <h3>Zakir Islam</h3>
-          <p>Founder & CEO</p>
-        </div>
-        <div class="member">
-          <img src="https://via.placeholder.com/200x180" alt="Manager">
-          <h3>Sarah Khan</h3>
-          <p>Operations Manager</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="cta">
-      <a href="/shop">Shop Now</a>
-    </div>
-    -->
+  
+  
   </section>
 
     
