@@ -35,9 +35,128 @@
 </head>
 <body>
 
-  <section class="about-section">
-    <img src="/storage/{{$webInfo->logo}}" alt="Picklet Logo" class='weblogo'>
-  
+<section class="about-hero">
+
+    <div class="container">
+
+        <div class="about-hero-content">
+
+            <span class="about-label">ABOUT PIKHAND</span>
+
+            <h1>{{ $about->title }}</h1>
+
+            <p>{{ $about->subtitle }}</p>
+
+            @if($about->hero_image)
+
+                <img
+                    src="{{ asset('storage/'.$about->hero_image) }}"
+                    alt="{{ $about->title }}"
+                    class="about-hero-image">
+
+            @endif
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About Description -->
+
+<section class="about-intro">
+
+    <div class="container">
+
+        <h2>{{ $about->title }}</h2>
+
+        <p>{{ $about->description }}</p>
+
+    </div>
+
+</section>
+
+
+<!-- Our Story -->
+
+<section class="about-story">
+
+    <div class="container">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-md-6">
+
+                <h2>{{ $about->story_title }}</h2>
+
+                <p>{{ $about->story_description }}</p>
+
+            </div>
+
+            <div class="col-md-6">
+
+                @if($about->story_image)
+
+                    <img
+                        src="{{ asset('storage/'.$about->story_image) }}"
+                        alt="{{ $about->story_title }}"
+                        class="img-fluid rounded-4">
+
+                @endif
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Mission & Vision -->
+
+<section class="about-mission">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="about-box">
+
+                    <i class="bi bi-bullseye"></i>
+
+                    <h3>{{ $about->mission_title }}</h3>
+
+                    <p>{{ $about->mission_description }}</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="about-box">
+
+                    <i class="bi bi-eye"></i>
+
+                    <h3>{{ $about->vision_title }}</h3>
+
+                    <p>{{ $about->vision_description }}</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@endsection
   
   </section>
 
