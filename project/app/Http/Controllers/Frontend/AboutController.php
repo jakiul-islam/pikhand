@@ -13,10 +13,14 @@ class AboutController extends Controller
         $about = about_page::where('status', 1)
             ->first();
 
+
+      
         if (!$about) {
             abort(404);
         }
 
-        return view('Frontend.about', compact('about'));
+        return view('Frontend.about', [
+                    'about'
+            ]);
     }
 }
