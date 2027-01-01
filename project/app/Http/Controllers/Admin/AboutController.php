@@ -16,7 +16,7 @@ class AboutController extends Controller
     {
         $about = DB::table('about_pages')->first();
 
-        return view('Admin.about.index', compact('about'));
+        return view('Admin.about', compact('about'));
     }
 
     // Get About Data
