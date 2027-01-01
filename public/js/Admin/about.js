@@ -18,7 +18,7 @@ $(document).ready(function () {
             'Nan'
         );*/
 
-      sendDataAjax('/admin/brand/create',formData,'post','brandFetch','Nan','insertBrand','Add new','brandCreateForm');
+      sendDataAjax('/admin/about/update',formData,'post','brandFetch','Nan','insertBrand','Add new','brandCreateForm');
     });
 
 });
