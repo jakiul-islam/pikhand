@@ -26,7 +26,7 @@ class AboutController extends Controller
     // Get About Data
     public function show()
     {
-        $about = DB::table('about_pages')->first();
+        $about = about_page::first();
 
         return response()->json([
             'status' => true,
