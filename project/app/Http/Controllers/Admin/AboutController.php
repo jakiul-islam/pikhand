@@ -135,7 +135,7 @@ class AboutController extends Controller
             $data['created_at'] = now();
             $data['updated_at'] = now();
 
-            DB::table('about_pages')->insert($data);
+            about_page::insert($data);
         }
 
         return response()->json([
