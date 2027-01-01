@@ -51,11 +51,7 @@
         </button>
       </div>
        <!-- prodect show table -->
-
-
     <div id="showAboutPage"></div>
-
-
 
   </div>
    <!-- all model site -->
