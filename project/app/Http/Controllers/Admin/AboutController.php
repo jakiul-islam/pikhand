@@ -9,12 +9,16 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
 use App\Services\ImageService;
 
+use App\Models\Admin\about_page;
+
+
+
 class AboutController extends Controller
 {
     // Admin About Page
     public function index()
     {
-        $about = DB::table('about_pages')->first();
+        $about = about_page::first();
 
         return view('Admin.about', compact('about'));
     }
