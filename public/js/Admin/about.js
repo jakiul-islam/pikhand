@@ -11,13 +11,14 @@ $(document).ready(function () {
             $('input[name="status"]').is(':checked') ? 1 : 0
         );
 
-        fetchDataAjax(
+      /*  fetchDataAjax(
             '/admin/about/update',
             'post',
             formData,
             'Nan'
-        );
+        );*/
 
+      sendDataAjax('/admin/brand/create',formData,'post','brandFetch','Nan','insertBrand','Add new','brandCreateForm');
     });
 
 });
