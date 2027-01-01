@@ -25,18 +25,6 @@
      <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="{{ asset('tinymce/tinymce.min.js') }}"></script>
 
-    <script>
-      tinymce.init({
-        selector: '.description',
-        plugins: 'autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table help wordcount',
-        toolbar: 'undo redo | bold italic underline strikethrough | link image media table | alignleft aligncenter alignright alignjustify | numlist bullist | removeformat',
-        setup: function (editor) {
-          editor.on('change', function () {
-            tinymce.triggerSave(); // Ensures textarea updates with editor content
-          });
-        }
-      });
-    </script>
   </head>
 
   <body>
