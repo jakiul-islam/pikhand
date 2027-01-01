@@ -41,20 +41,7 @@
 
   <body>
    @include("Admin.Include.Header")
-    <div class="main-contain">
-      <div class="name-2">
-        <h1>Insert about</h1>
-        <h3 class="name-1">
-        </h3>
-        <button class="edit-button" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#name">
-           about
-        </button>
-      </div>
-       <!-- prodect show table -->
-    <div id="showAboutPage"></div>
-
-  </div>
-   <!-- all model site -->
+    
    <!-- Modal -->
       <div class="container-fluid">
 
