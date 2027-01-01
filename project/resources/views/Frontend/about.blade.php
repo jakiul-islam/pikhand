@@ -50,7 +50,7 @@
             @if($about->hero_image)
 
                 <img
-                    src="{{ asset('storage/'.$about->hero_image) }}" height="100" width="100"
+                    src="{{ asset('storage/'.$about->hero_image) }}" height="100" width="100%"
                     alt="{{ $about->title }}"
                     class="about-hero-image">
 
