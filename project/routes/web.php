@@ -365,8 +365,8 @@ Route::get('/search',[SearchController::class,'send_search_input'])->name('searc
 Route::get('/help', [HelpController::class, 'help']);
 Route::get('/policies', [PoliciesController::class, 'policies']);
 //HelpController show
-Route::get('/about', [AboutController::class, 'about']);
-//ProductPaginateController
+Route::get('/about', [AboutController::class, 'index'])
+    ->name('about');
 Route::get('/Market-look', [ProductPaginateController::class, 'MarketLook']);
 Route::get('/ALL-PRODUCTS', [ProductPaginateController::class, 'All_product']);
 Route::get('/category/{Categoryname}/{slug}', [ProductPaginateController::class, 'subcategory']);
