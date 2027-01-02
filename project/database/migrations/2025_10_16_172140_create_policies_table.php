@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,23 +7,33 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('policies', function (Blueprint $table) {
             $table->id();
-            $table->string('page', 13000);
+
+            // Policy information
+            $table->string('title');
+            $table->string('slug')->unique();
+            $table->string('short_description', 500)->nullable();
+            $table->longText('description');
+
+            // Optional featured image
+            $table->string('image')->nullable();
+
+            // SEO information
+            $table->string('meta_title')->nullable();
+            $table->text('meta_description')->nullable();
+
+            // 1 = Active, 0 = Inactive
+            $table->boolean('status')->default(1);
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('_policies');
+        Schema::dropIfExists('policies');
     }
 };
